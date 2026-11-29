@@ -284,7 +284,7 @@ fun RecentMatchesSection(matches: List<Match>) {
 }
 
 @Composable
-fun TeamMatchRow(match: Match, teamName: String) {
+fun RowScope.TeamMatchRow(match: Match, teamName: String) {
     val isHome = match.homeTeam.name == teamName
     val opponent = if (isHome) match.awayTeam else match.homeTeam
     val gf = if (isHome) match.score.fullTime.home ?: 0 else match.score.fullTime.away ?: 0
@@ -334,7 +334,7 @@ fun TeamMatchRow(match: Match, teamName: String) {
 }
 
 @Composable
-fun TeamMiniView(team: com.footballanalytics.domain.model.TeamScore, score: Int, isHome: Boolean) {
+fun RowScope.TeamMiniView(team: com.footballanalytics.domain.model.TeamScore, score: Int, isHome: Boolean) {
     androidx.compose.foundation.layout.Row(
         modifier = Modifier.weight(1f),
         horizontalArrangement = if (isHome) Arrangement.End else Arrangement.Start,

@@ -242,7 +242,7 @@ fun MatchScoreCard(match: Match) {
 }
 
 @Composable
-fun TeamScoreView(team: com.footballanalytics.domain.model.TeamScore, score: Int?, isHome: Boolean) {
+fun RowScope.TeamScoreView(team: com.footballanalytics.domain.model.TeamScore, score: Int?, isHome: Boolean) {
     androidx.compose.foundation.layout.Row(
         modifier = Modifier.weight(1f),
         horizontalArrangement = if (isHome) Arrangement.End else Arrangement.Start,
@@ -495,7 +495,7 @@ fun HeadToHeadSection(headToHead: HeadToHeadData) {
 }
 
 @Composable
-fun H2HStat(teamName: String, wins: Int, draws: Int, losses: Int) {
+fun RowScope.H2HStat(teamName: String, wins: Int, draws: Int, losses: Int) {
     androidx.compose.foundation.layout.Column(
         modifier = Modifier.weight(1f),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -577,7 +577,7 @@ fun InfoRow(label: String, value: String) {
 }
 
 @Composable
-fun TeamView(team: com.footballanalytics.domain.model.TeamScore, isHome: Boolean) {
+fun RowScope.TeamView(team: com.footballanalytics.domain.model.TeamScore, isHome: Boolean) {
     androidx.compose.foundation.layout.Row(
         modifier = Modifier.weight(1f),
         horizontalArrangement = if (isHome) Arrangement.End else Arrangement.Start,
