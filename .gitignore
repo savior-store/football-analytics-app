@@ -1,0 +1,49 @@
+# Gradle
+.gradle/
+build/
+*/build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Local configuration
+local.properties
+*.properties
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+*.swp
+*~.nib
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Android
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+*.o
+*.so
+*.jar
+*.war
+*.ear
+
+# Test reports
+*/test-results/
+*/build/reports/
+
+# Kotlin
+*.kt.metadata
+
+# Logs
+*.log
+
+# Cache
+.cache/
+
+# Release
+release/

@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">تحليل المباريات</string>
+    <string name="refresh">تحديث</string>
+    <string name="home">الرئيسية</string>
+    <string name="matches">المباريات</string>
+    <string name="teams">الفرق</string>
+    <string name="predictions">التنبؤات</string>
+    <string name="analytics">التحليلات</string>
+    <string name="settings">الإعدادات</string>
+    <string name="live_now">مباشرة الآن</string>
+    <string name="upcoming">القادمة</string>
+    <string name="finished">المنتهية</string>
+    <string name="standings">ترتيب الدوري</string>
+    <string name="squad">التشكيلة</string>
+    <string name="form">الفورما</string>
+    <string name="head_to_head">مواجهات مباشرة</string>
+    <string name="prediction">التنبؤ</string>
+    <string name="no_data_available">لا توجد بيانات متاحة</string>
+    <string name="error_loading_data">خطأ في تحميل البيانات</string>
+    <string name="retry">إعادة المحاولة</string>
+    <string name="api_key_missing">مفتاح API غير موجود. يرجى تعيين FOOTBALL_DATA_API_KEY في متغيرات البيئة.</string>
+</resources>

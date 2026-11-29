@@ -1,0 +1,19 @@
+# This file is used by Gradle to configure the project.
+# Copy this file to local.properties and fill in your API keys.
+# DO NOT commit local.properties to version control!
+
+## Android SDK location (auto-detected usually)
+# sdk.dir=/path/to/Android/Sdk
+
+## API Keys - Get from respective providers
+# Football-Data.org (free tier: 10 requests/minute)
+# Register at: https://www.football-data.org/client/register
+FOOTBALL_DATA_API_KEY=YOUR_FOOTBALL_DATA_API_KEY_HERE
+
+# API-Football via RapidAPI (free tier: 100 requests/day)
+# Register at: https://rapidapi.com/api-sports/api/api-football
+API_FOOTBALL_KEY=YOUR_RAPIDAPI_KEY_HERE
+
+## Optional: TheSportsDB doesn't require a key for basic usage
+# But you can get one from https://www.thesportsdb.com/api.php for higher limits
+# THESPORTSDB_API_KEY=YOUR_THESPORTSDB_KEY_HERE
