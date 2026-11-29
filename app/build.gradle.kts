@@ -23,7 +23,7 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = true
-            shrinkResources = true
+            isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             buildConfigField("String", "FOOTBALL_DATA_API_KEY", "\"${System.getenv("FOOTBALL_DATA_API_KEY")}\"")
             buildConfigField("String", "API_FOOTBALL_KEY", "\"${System.getenv("API_FOOTBALL_KEY")}\"")
