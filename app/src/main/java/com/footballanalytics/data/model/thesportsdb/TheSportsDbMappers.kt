@@ -82,3 +82,4 @@ fun TableEntry.toDomain(): Standing {
         goalsAgainst = intGoalsAgainst.toIntOrNull() ?: 0,
         goalDifference = intGoalDifference.toIntOrNull() ?: 0
     )
+}
