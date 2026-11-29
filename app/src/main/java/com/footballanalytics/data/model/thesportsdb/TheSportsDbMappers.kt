@@ -4,6 +4,8 @@ import com.footballanalytics.domain.model.Match as DomainMatch
 import com.footballanalytics.domain.model.MatchStatus
 import com.footballanalytics.domain.model.Standing
 import com.footballanalytics.domain.model.Team as DomainTeam
+import com.footballanalytics.data.model.footballdata.Match
+import com.footballanalytics.data.model.footballdata.Team
 
 fun Team.toDomain(): DomainTeam {
     return DomainTeam(

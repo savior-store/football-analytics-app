@@ -1,6 +1,10 @@
 package com.footballanalytics.data.model.thesportsdb
 
 import com.squareup.moshi.Json
+import com.footballanalytics.data.model.footballdata.Player
+import com.footballanalytics.data.model.footballdata.Team
+import com.footballanalytics.data.model.footballdata.TeamDetailsResponse
+import com.footballanalytics.data.model.footballdata.TeamsResponse
 
 // ==================== TheSportsDB Models ====================
 

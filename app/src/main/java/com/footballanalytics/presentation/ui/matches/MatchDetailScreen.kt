@@ -58,6 +58,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 
 import androidx.compose.ui.platform.LocalContext
+import com.footballanalytics.data.model.footballdata.Score
+import com.footballanalytics.data.model.footballdata.Team
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

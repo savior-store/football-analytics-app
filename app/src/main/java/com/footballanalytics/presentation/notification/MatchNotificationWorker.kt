@@ -14,6 +14,7 @@ import com.footballanalytics.data.model.footballdata.Match
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
+import com.footballanalytics.domain.model.Result
 
 class MatchNotificationWorker(
     context: Context,

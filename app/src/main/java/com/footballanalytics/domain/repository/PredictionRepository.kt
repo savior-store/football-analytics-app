@@ -4,6 +4,8 @@ import com.footballanalytics.domain.model.Match
 import com.footballanalytics.domain.model.MatchPrediction
 import com.footballanalytics.domain.model.TeamAnalytics
 import com.footballanalytics.domain.model.TeamForm
+import com.footballanalytics.data.model.footballdata.Team
+import com.footballanalytics.domain.model.Result
 
 interface PredictionRepository {
 
