@@ -236,7 +236,7 @@ fun CompetitionItem(
             }
             if (isSelected) {
                 Icon(
-                    imageVector = androidx.compose.material.icons.Icons.Default.CheckCircle,
+                    imageVector = Icons.Default.CheckCircle,
                     contentDescription = "محدد",
                     tint = MaterialTheme.colorScheme.primary
                 )
@@ -452,7 +452,7 @@ fun MatchStatusBadge(status: MatchStatus, isLive: Boolean) {
         MatchStatus.LIVE, MatchStatus.IN_PLAY -> "مباشرة" to Color.Red
         MatchStatus.FINISHED -> "منتهية" to MaterialTheme.colorScheme.primary
         MatchStatus.SCHEDULED -> "مجدولة" to MaterialTheme.colorScheme.onSurfaceVariant
-        MatchStatus.POSTPONED -> "مؤجلة" to Color.Orange
+        MatchStatus.POSTPONED -> "مؤجلة" to Color(0xFFFF9800)
         else -> status.displayName to MaterialTheme.colorScheme.onSurfaceVariant
     }
 

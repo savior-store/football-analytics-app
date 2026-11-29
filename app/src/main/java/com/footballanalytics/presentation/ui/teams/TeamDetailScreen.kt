@@ -13,6 +13,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -212,7 +213,7 @@ fun TeamFormSummaryCard(form: TeamForm) {
             ) {
                 FormStat(label = "لعب", value = form.lastMatches.size.toString())
                 FormStat(label = "فوز", value = form.lastMatches.count { it.result == com.footballanalytics.domain.model.Result.WIN }.toString(), color = Color.Green)
-                FormStat(label = "تعادل", value = form.lastMatches.count { it.result == com.footballanalytics.domain.model.Result.DRAW }.toString(), color = Color.Orange)
+                FormStat(label = "تعادل", value = form.lastMatches.count { it.result == com.footballanalytics.domain.model.Result.DRAW }.toString(), color = Color(0xFFFF9800))
                 FormStat(label = "خسارة", value = form.lastMatches.count { it.result == com.footballanalytics.domain.model.Result.LOSS }.toString(), color = Color.Red)
                 FormStat(label = "أهداف", value = "${form.goalsScored}:${form.goalsConceded}")
                 FormStat(label = "نظافة", value = form.cleanSheets.toString(), color = MaterialTheme.colorScheme.primary)
@@ -227,7 +228,7 @@ fun TeamFormSummaryCard(form: TeamForm) {
                 form.formString.forEachIndexed { index, char ->
                     val color = when (char) {
                         'W' -> Color.Green
-                        'D' -> Color.Orange
+                        'D' -> Color(0xFFFF9800)
                         'L' -> Color.Red
                         else -> MaterialTheme.colorScheme.onSurface
                     }
@@ -374,7 +375,7 @@ fun RowScope.TeamMiniView(team: com.footballanalytics.domain.model.TeamScore, sc
 fun ResultBadge(gf: Int, ga: Int) {
     val (text, color) = when {
         gf > ga -> "✓" to Color.Green
-        gf == ga -> "=" to Color.Orange
+        gf == ga -> "=" to Color(0xFFFF9800)
         else -> "✗" to Color.Red
     }
     androidx.compose.foundation.layout.Box(

@@ -12,7 +12,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -23,7 +28,6 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -54,9 +58,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.material3.BadgeDefaults
-import androidx.compose.material3.HorizontalDivider
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -326,7 +327,7 @@ fun PredictionCard(prediction: MatchPrediction, matchId: Int) {
                     color = MaterialTheme.colorScheme.primary
                 )
                 Text(
-                    text = "نطاق: ${prediction.predictedScore.homeGoalsRange.start}-${prediction.predictedScore.homeGoalsRange.end} : ${prediction.predictedScore.awayGoalsRange.start}-${prediction.predictedScore.awayGoalsRange.end}",
+                    text = "نطاق: ${prediction.predictedScore.homeGoalsRange.start}-${prediction.predictedScore.homeGoalsRange.last} : ${prediction.predictedScore.awayGoalsRange.start}-${prediction.predictedScore.awayGoalsRange.last}",
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -372,7 +373,7 @@ fun ProbabilityBar(label: String, probability: Float, color: Color) {
         ) {
             androidx.compose.foundation.layout.Box(
                 modifier = Modifier
-                    .width(probability)
+                    .fillMaxWidth(probability.coerceIn(0f, 1f))
                     .fillMaxHeight()
                     .background(color)
             )
@@ -384,15 +385,17 @@ fun ProbabilityBar(label: String, probability: Float, color: Color) {
 fun ConfidenceBadge(confidence: Float) {
     val (text, color) = when {
         confidence > 0.7 -> "ثقة عالية" to Color.Green
-        confidence > 0.4 -> "ثقة متوسطة" to Color.Orange
+        confidence > 0.4 -> "ثقة متوسطة" to Color(0xFFFF9800)
         else -> "ثقة منخفضة" to Color.Red
     }
 
-    androidx.compose.material3.Badge(
-        badgeContent = { Text(text = text, fontSize = 10.sp, color = Color.White) },
-        colors = androidx.compose.material3.BadgeDefaults.badgeColors(containerColor = color)
+    Box(
+        modifier = Modifier
+            .clip(RoundedCornerShape(4.dp))
+            .background(color)
+            .padding(horizontal = 6.dp, vertical = 2.dp)
     ) {
-        Box()
+        Text(text = text, fontSize = 10.sp, color = Color.White)
     }
 }
 
@@ -424,7 +427,7 @@ fun TeamFormSection(
             Text(text = "فورما الفريقين (آخر 5 مباريات)", fontSize = 18.sp, fontWeight = FontWeight.Bold)
 
             TeamFormRow(teamName = homeTeamName, matches = homeTeamForm, isHome = true)
-            androidx.compose.foundation.layout.Divider(modifier = Modifier.padding(vertical = 8.dp))
+            androidx.compose.material3.HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
             TeamFormRow(teamName = awayTeamName, matches = awayTeamForm, isHome = false)
         }
     }
@@ -449,7 +452,7 @@ fun TeamFormRow(teamName: String, matches: List<Match>, isHome: Boolean) {
                 }
                 val resultColor = when (resultChar) {
                     "W" -> Color.Green
-                    "D" -> Color.Orange
+                    "D" -> Color(0xFFFF9800)
                     else -> Color.Red
                 }
 
@@ -496,7 +499,7 @@ fun HeadToHeadSection(headToHead: HeadToHeadData) {
             // Recent H2H matches
             if (headToHead.matches.isNotEmpty()) {
                 Text(text = "آخر المواجهات", fontSize = 14.sp, fontWeight = FontWeight.Medium, modifier = Modifier.fillMaxWidth().padding(top = 16.dp))
-                androidx.compose.foundation.layout.LazyColumn(modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
+                LazyColumn(modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                     items(headToHead.matches.take(5)) { match ->
                         H2HMatchRow(match = match)
                     }
@@ -515,7 +518,7 @@ fun RowScope.H2HStat(teamName: String, wins: Int, draws: Int, losses: Int) {
         Text(text = teamName, fontSize = 12.sp, maxLines = 1, overflow = androidx.compose.ui.text.TextOverflow.Ellipsis, textAlign = TextAlign.Center)
         androidx.compose.foundation.layout.Row(horizontalArrangement = Arrangement.Center, modifier = Modifier.padding(top = 4.dp)) {
             StatBox(label = "ف", value = wins, color = Color.Green)
-            StatBox(label = "ت", value = draws, color = Color.Orange)
+            StatBox(label = "ت", value = draws, color = Color(0xFFFF9800))
             StatBox(label = "خ", value = losses, color = Color.Red)
         }
     }
@@ -624,7 +627,7 @@ fun MatchStatusBadge(status: MatchStatus, isLive: Boolean) {
         MatchStatus.LIVE, MatchStatus.IN_PLAY -> "مباشرة" to Color.Red
         MatchStatus.FINISHED -> "منتهية" to MaterialTheme.colorScheme.primary
         MatchStatus.SCHEDULED -> "مجدولة" to MaterialTheme.colorScheme.onSurfaceVariant
-        MatchStatus.POSTPONED -> "مؤجلة" to Color.Orange
+        MatchStatus.POSTPONED -> "مؤجلة" to Color(0xFFFF9800)
         else -> status.displayName to MaterialTheme.colorScheme.onSurfaceVariant
     }
 
