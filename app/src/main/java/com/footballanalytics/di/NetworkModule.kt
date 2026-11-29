@@ -1,5 +1,6 @@
 package com.footballanalytics.di
 
+import com.footballanalytics.BuildConfig
 import com.footballanalytics.data.api.FootballDataApiService
 import com.footballanalytics.data.api.TheSportsDbApiService
 import dagger.hilt.InstallIn

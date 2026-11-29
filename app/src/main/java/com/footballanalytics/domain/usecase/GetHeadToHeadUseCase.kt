@@ -7,5 +7,5 @@ import javax.inject.Inject
 class GetHeadToHeadUseCase @Inject constructor(
     private val repository: MatchRepository
 ) {
-    operator fun invoke(matchId: Int): Result<HeadToHeadData> = repository.getHeadToHead(matchId)
+    suspend operator fun invoke(matchId: Int): Result<HeadToHeadData> = repository.getHeadToHead(matchId)
 }

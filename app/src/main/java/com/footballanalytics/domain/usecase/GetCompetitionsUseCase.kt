@@ -7,5 +7,5 @@ import javax.inject.Inject
 class GetCompetitionsUseCase @Inject constructor(
     private val repository: MatchRepository
 ) {
-    operator fun invoke(): Result<List<Competition>> = repository.getCompetitions()
+    suspend operator fun invoke(): Result<List<Competition>> = repository.getCompetitions()
 }

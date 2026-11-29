@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -47,8 +48,17 @@ import com.footballanalytics.presentation.ui.theme.FootballAnalyticsTheme
 import com.footballanalytics.presentation.ui.utils.formatDate
 import com.footballanalytics.presentation.ui.utils.formatTime
 import com.footballanalytics.presentation.viewmodel.MainViewModel
-import kotlinx.coroutines.flow.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.Icons
+import androidx.compose.foundation.border
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
     onCompetitionClick: (Competition) -> Unit,
@@ -58,6 +68,7 @@ fun HomeScreen(
     val viewModel: MainViewModel = viewModel()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val selectedCompetition by viewModel.selectedCompetition.collectAsStateWithLifecycle()
+    val state: UiState<MainViewModel.MainScreenData> = uiState
 
     FootballAnalyticsTheme {
         Box(modifier = modifier.fillMaxSize()) {
@@ -69,12 +80,12 @@ fun HomeScreen(
                 TopAppBar(
                     title = { Text("تحليل المباريات", fontWeight = FontWeight.Bold) },
                     colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = FootballAnalyticsTheme.colorScheme.primaryContainer
+                        containerColor = MaterialTheme.colorScheme.primaryContainer
                     ),
                     actions = {
                         IconButton(onClick = { viewModel.refreshCurrentCompetition() }) {
                             Icon(
-                                imageVector = androidx.compose.material.icons.Icons.Default.Refresh,
+                                imageVector = Icons.Default.Refresh,
                                 contentDescription = stringResource(R.string.refresh)
                             )
                         }
@@ -82,7 +93,7 @@ fun HomeScreen(
                 )
 
                 // Content
-                when (uiState) {
+                when (state) {
                     is UiState.Loading -> {
                         Box(
                             modifier = Modifier.fillMaxSize(),
@@ -97,14 +108,14 @@ fun HomeScreen(
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
-                                text = uiState.message,
-                                color = FootballAnalyticsTheme.colorScheme.error,
+                                text = state.message,
+                                color = MaterialTheme.colorScheme.error,
                                 textAlign = TextAlign.Center
                             )
                         }
                     }
                     is UiState.Success -> {
-                        val data = uiState.data
+                        val data = state.data
 
                         if (data.competitions.isNotEmpty()) {
                             CompetitionsList(
@@ -158,8 +169,7 @@ fun CompetitionsList(
                 modifier = Modifier.fillMaxWidth().padding(16.dp)
             )
             LazyColumn(
-                modifier = Modifier.padding(16.dp),
-                contentPadding = android.content.res.Configuration().let { it }
+                modifier = Modifier.padding(16.dp)
             ) {
                 items(competitions.filter { it.type == "LEAGUE" }) { competition ->
                     CompetitionItem(
@@ -183,13 +193,13 @@ fun CompetitionItem(
         modifier = Modifier
             .fillMaxWidth()
             .padding(bottom = 8.dp)
-            .then(if (isSelected) Modifier.border(2.dp, FootballAnalyticsTheme.colorScheme.primary) else Modifier),
+            .then(if (isSelected) Modifier.border(2.dp, MaterialTheme.colorScheme.primary) else Modifier),
         onClick = onClick,
         colors = CardDefaults.cardColors(
-            containerColor = if (isSelected) FootballAnalyticsTheme.colorScheme.primaryContainer else FootballAnalyticsTheme.colorScheme.surface
+            containerColor = if (isSelected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface
         )
     ) {
-        androidx.compose.foundation.layout.Row(
+        Row(
             modifier = Modifier.padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -202,7 +212,7 @@ fun CompetitionItem(
                 contentScale = ContentScale.Fit,
                 modifier = Modifier.size(40.dp).clip(RoundedCornerShape(8.dp))
             )
-            androidx.compose.foundation.layout.Column(
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(start = 12.dp)
@@ -215,14 +225,14 @@ fun CompetitionItem(
                 Text(
                     text = competition.area.name,
                     fontSize = 12.sp,
-                    color = FootballAnalyticsTheme.colorScheme.onSurfaceVariant
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             if (isSelected) {
                 Icon(
                     imageVector = androidx.compose.material.icons.Icons.Default.CheckCircle,
                     contentDescription = "محدد",
-                    tint = FootballAnalyticsTheme.colorScheme.primary
+                    tint = MaterialTheme.colorScheme.primary
                 )
             }
         }
@@ -236,7 +246,7 @@ fun LiveMatchesSection(matches: List<Match>, onMatchClick: (Match) -> Unit) {
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
         Column {
-            androidx.compose.foundation.layout.Row(
+            Row(
                 modifier = Modifier.fillMaxWidth().padding(16.dp),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
@@ -249,7 +259,7 @@ fun LiveMatchesSection(matches: List<Match>, onMatchClick: (Match) -> Unit) {
                 Text(
                     text = "${matches.size} مباراة",
                     fontSize = 14.sp,
-                    color = FootballAnalyticsTheme.colorScheme.onSurfaceVariant
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             LazyColumn(
@@ -307,27 +317,27 @@ fun MatchCard(
             .fillMaxWidth(),
         onClick = onClick,
         colors = CardDefaults.cardColors(
-            containerColor = if (isLive) FootballAnalyticsTheme.colorScheme.errorContainer.copy(alpha = 0.1f) else FootballAnalyticsTheme.colorScheme.surface
+            containerColor = if (isLive) MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.1f) else MaterialTheme.colorScheme.surface
         )
     ) {
-        androidx.compose.foundation.layout.Column(
+        Column(
             modifier = Modifier.padding(16.dp)
         ) {
             // Match header
-            androidx.compose.foundation.layout.Row(
+            Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
                     text = match.competition.name,
                     fontSize = 12.sp,
-                    color = FootballAnalyticsTheme.colorScheme.onSurfaceVariant
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 MatchStatusBadge(status = match.status, isLive = isLive)
             }
 
             // Teams and score
-            androidx.compose.foundation.layout.Row(
+            Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
@@ -338,7 +348,7 @@ fun MatchCard(
                     isHome = true
                 )
 
-                androidx.compose.foundation.layout.Column(
+                Column(
                     modifier = Modifier.padding(horizontal = 16.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
@@ -357,7 +367,7 @@ fun MatchCard(
                         Text(
                             text = formatDate(match.utcDate),
                             fontSize = 12.sp,
-                            color = FootballAnalyticsTheme.colorScheme.onSurfaceVariant
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
@@ -371,7 +381,7 @@ fun MatchCard(
 
             // Odds if available
             match.odds?.let { odds ->
-                androidx.compose.foundation.layout.Row(
+                Row(
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                     horizontalArrangement = Arrangement.SpaceEvenly
                 ) {
@@ -386,7 +396,7 @@ fun MatchCard(
 
 @Composable
 fun TeamView(team: com.footballanalytics.domain.model.TeamScore, score: Int?, isHome: Boolean) {
-    androidx.compose.foundation.layout.Row(
+    Row(
         modifier = Modifier.weight(1f),
         horizontalArrangement = if (isHome) Arrangement.End else Arrangement.Start,
         verticalAlignment = Alignment.CenterVertically
@@ -402,7 +412,7 @@ fun TeamView(team: com.footballanalytics.domain.model.TeamScore, score: Int?, is
                 modifier = Modifier.size(32.dp).clip(androidx.compose.foundation.shape.CircleShape)
             )
         }
-        androidx.compose.foundation.layout.Column(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 8.dp)
@@ -434,10 +444,10 @@ fun TeamView(team: com.footballanalytics.domain.model.TeamScore, score: Int?, is
 fun MatchStatusBadge(status: MatchStatus, isLive: Boolean) {
     val (text, color) = when (status) {
         MatchStatus.LIVE, MatchStatus.IN_PLAY -> "مباشرة" to Color.Red
-        MatchStatus.FINISHED -> "منتهية" to FootballAnalyticsTheme.colorScheme.primary
-        MatchStatus.SCHEDULED -> "مجدولة" to FootballAnalyticsTheme.colorScheme.onSurfaceVariant
+        MatchStatus.FINISHED -> "منتهية" to MaterialTheme.colorScheme.primary
+        MatchStatus.SCHEDULED -> "مجدولة" to MaterialTheme.colorScheme.onSurfaceVariant
         MatchStatus.POSTPONED -> "مؤجلة" to Color.Orange
-        else -> status.displayName to FootballAnalyticsTheme.colorScheme.onSurfaceVariant
+        else -> status.displayName to MaterialTheme.colorScheme.onSurfaceVariant
     }
 
     androidx.compose.material3.Badge(
@@ -455,10 +465,10 @@ fun MatchStatusBadge(status: MatchStatus, isLive: Boolean) {
 
 @Composable
 fun OddsView(label: String, value: Float?) {
-    androidx.compose.foundation.layout.Column(
+    Column(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(text = label, fontSize = 12.sp, color = FootballAnalyticsTheme.colorScheme.onSurfaceVariant)
+        Text(text = label, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(
             text = value?.let { String.format("%.2f", it) } ?: "-",
             fontSize = 14.sp,

@@ -7,6 +7,6 @@ import javax.inject.Inject
 class GetStandingsUseCase @Inject constructor(
     private val repository: MatchRepository
 ) {
-    operator fun invoke(competitionId: String, season: Int? = null): Result<List<Standing>> =
+    suspend operator fun invoke(competitionId: String, season: Int? = null): Result<List<Standing>> =
         repository.getStandings(competitionId, season)
 }

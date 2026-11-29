@@ -48,7 +48,7 @@ import com.footballanalytics.presentation.ui.theme.FootballAnalyticsTheme
 import com.footballanalytics.presentation.ui.utils.formatDate
 import com.footballanalytics.presentation.ui.utils.formatFullDateTime
 import com.footballanalytics.presentation.viewmodel.TeamDetailViewModel
-import kotlinx.coroutines.flow.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @Composable
 fun TeamDetailScreen(
@@ -72,7 +72,7 @@ fun TeamDetailScreen(
                     }
                     is UiState.Error -> {
                         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                            Text(uiState.message, color = FootballAnalyticsTheme.colorScheme.error, textAlign = TextAlign.Center)
+                            Text(uiState.message, color = MaterialTheme.colorScheme.error, textAlign = TextAlign.Center)
                         }
                     }
                     is UiState.Success -> {
@@ -133,7 +133,7 @@ fun TeamHeaderCard(team: Team) {
         modifier = Modifier.fillMaxWidth(),
         elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
         colors = CardDefaults.cardColors(
-            containerColor = FootballAnalyticsTheme.colorScheme.primaryContainer
+            containerColor = MaterialTheme.colorScheme.primaryContainer
         )
     ) {
         androidx.compose.foundation.layout.Column(
@@ -165,23 +165,23 @@ fun TeamHeaderCard(team: Team) {
                     fontWeight = FontWeight.Bold
                 )
                 team.shortName?.let {
-                    Text(text = it, fontSize = 16.sp, color = FootballAnalyticsTheme.colorScheme.onSurfaceVariant)
+                    Text(text = it, fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 androidx.compose.foundation.layout.Row(
                     horizontalArrangement = Arrangement.Center,
                     modifier = Modifier.padding(top = 8.dp)
                 ) {
                     team.founded?.let {
-                        Text(text = "تأسس: $it", fontSize = 14.sp, color = FootballAnalyticsTheme.colorScheme.onSurfaceVariant)
+                        Text(text = "تأسس: $it", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     team.venue?.let {
                         androidx.compose.foundation.layout.Row(modifier = Modifier.padding(start = 16.dp)) {
-                            Text(text = "الملعب: $it", fontSize = 14.sp, color = FootballAnalyticsTheme.colorScheme.onSurfaceVariant)
+                            Text(text = "الملعب: $it", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
                 team.clubColors?.let {
-                    Text(text = "الألوان: $it", fontSize = 12.sp, color = FootballAnalyticsTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
+                    Text(text = "الألوان: $it", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
                 }
             }
         }
@@ -208,7 +208,7 @@ fun TeamFormSummaryCard(form: TeamForm) {
                 FormStat(label = "تعادل", value = form.lastMatches.count { it.result == com.footballanalytics.domain.model.Result.DRAW }.toString(), color = Color.Orange)
                 FormStat(label = "خسارة", value = form.lastMatches.count { it.result == com.footballanalytics.domain.model.Result.LOSS }.toString(), color = Color.Red)
                 FormStat(label = "أهداف", value = "${form.goalsScored}:${form.goalsConceded}")
-                FormStat(label = "نظافة", value = form.cleanSheets.toString(), color = FootballAnalyticsTheme.colorScheme.primary)
+                FormStat(label = "نظافة", value = form.cleanSheets.toString(), color = MaterialTheme.colorScheme.primary)
             }
 
             // Form string
@@ -216,13 +216,13 @@ fun TeamFormSummaryCard(form: TeamForm) {
                 modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
                 horizontalArrangement = Arrangement.Center
             ) {
-                Text(text = "التسلسل: ", fontSize = 14.sp, color = FootballAnalyticsTheme.colorScheme.onSurfaceVariant)
+                Text(text = "التسلسل: ", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 form.formString.forEachIndexed { index, char ->
                     val color = when (char) {
                         'W' -> Color.Green
                         'D' -> Color.Orange
                         'L' -> Color.Red
-                        else -> FootballAnalyticsTheme.colorScheme.onSurface
+                        else -> MaterialTheme.colorScheme.onSurface
                     }
                     Text(text = char.toString(), fontSize = 20.sp, fontWeight = FontWeight.Bold, color = color, modifier = Modifier.padding(horizontal = 4.dp))
                 }
@@ -232,12 +232,12 @@ fun TeamFormSummaryCard(form: TeamForm) {
 }
 
 @Composable
-fun FormStat(label: String, value: String, color: Color = FootballAnalyticsTheme.colorScheme.onSurface) {
+fun FormStat(label: String, value: String, color: Color = MaterialTheme.colorScheme.onSurface) {
     androidx.compose.foundation.layout.Column(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(text = value, fontSize = 20.sp, fontWeight = FontWeight.Bold, color = color)
-        Text(text = label, fontSize = 12.sp, color = FootballAnalyticsTheme.colorScheme.onSurfaceVariant)
+        Text(text = label, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -302,7 +302,7 @@ fun TeamMatchRow(match: Match, teamName: String) {
             modifier = Modifier.weight(1f),
             horizontalAlignment = Alignment.Start
         ) {
-            Text(text = formatDate(match.utcDate), fontSize = 12.sp, color = FootballAnalyticsTheme.colorScheme.onSurfaceVariant)
+            Text(text = formatDate(match.utcDate), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(text = match.competition.name, fontSize = 14.sp, fontWeight = FontWeight.Medium)
         }
 
@@ -322,14 +322,14 @@ fun TeamMatchRow(match: Match, teamName: String) {
                     ResultBadge(gf = gf, ga = ga)
                 } else {
                     Text(text = formatDate(match.utcDate, "HH:mm"), fontSize = 14.sp)
-                    Text(text = match.status.displayName, fontSize = 10.sp, color = FootballAnalyticsTheme.colorScheme.onSurfaceVariant)
+                    Text(text = match.status.displayName, fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
             TeamMiniView(team = match.awayTeam, score = if (isHome) ga else gf, isHome = false)
         }
 
         // Venue
-        Text(text = match.competition.name, fontSize = 12.sp, color = FootballAnalyticsTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f).wrapContentSize(Alignment.End))
+        Text(text = match.competition.name, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f).wrapContentSize(Alignment.End))
     }
 }
 
@@ -402,7 +402,7 @@ fun SquadSection(squad: List<Player>) {
                     androidx.compose.foundation.layout.Column(
                         modifier = Modifier.fillMaxWidth().padding(top = 12.dp)
                     ) {
-                        Text(text = position, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = FootballAnalyticsTheme.colorScheme.primary)
+                        Text(text = position, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.primary)
                         androidx.compose.foundation.layout.LazyColumn(
                             modifier = Modifier.fillMaxWidth().padding(top = 4.dp)
                         ) {
@@ -429,10 +429,10 @@ fun PlayerRow(player: Player) {
         Text(text = player.shirtNumber?.toString() ?: "", fontSize = 14.sp, fontWeight = FontWeight.Bold, modifier = Modifier.width(32.dp))
         Text(text = player.name, fontSize = 14.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
         player.position?.let {
-            Text(text = it, fontSize = 12.sp, color = FootballAnalyticsTheme.colorScheme.onSurfaceVariant)
+            Text(text = it, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         player.nationality?.let {
-            Text(text = it, fontSize = 12.sp, color = FootballAnalyticsTheme.colorScheme.onSurfaceVariant)
+            Text(text = it, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

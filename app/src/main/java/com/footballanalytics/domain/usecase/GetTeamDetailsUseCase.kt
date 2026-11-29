@@ -8,7 +8,7 @@ import javax.inject.Inject
 class GetTeamDetailsUseCase @Inject constructor(
     private val repository: MatchRepository
 ) {
-    operator fun invoke(teamId: Int): Result<Team> = repository.getTeamById(teamId)
+    suspend operator fun invoke(teamId: Int): Result<Team> = repository.getTeamById(teamId)
 
-    fun getSquad(teamId: Int): Result<List<Player>> = repository.getTeamSquad(teamId)
+    suspend fun getSquad(teamId: Int): Result<List<Player>> = repository.getTeamSquad(teamId)
 }

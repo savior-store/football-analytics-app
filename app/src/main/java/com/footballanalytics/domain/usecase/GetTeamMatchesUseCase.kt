@@ -7,7 +7,7 @@ import javax.inject.Inject
 class GetTeamMatchesUseCase @Inject constructor(
     private val repository: MatchRepository
 ) {
-    operator fun invoke(
+    suspend operator fun invoke(
         teamId: Int,
         status: String? = null,
         limit: Int? = null,

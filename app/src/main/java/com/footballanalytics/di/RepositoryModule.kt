@@ -1,7 +1,6 @@
 package com.footballanalytics.di
 
 import com.footballanalytics.data.repository.MatchRepository
-import com.footballanalytics.data.repository.PredictionRepository
 import com.footballanalytics.data.repository.PredictionRepositoryImpl
 import com.footballanalytics.domain.repository.MatchRepository as DomainMatchRepository
 import com.footballanalytics.domain.repository.PredictionRepository as DomainPredictionRepository

@@ -7,8 +7,8 @@ import javax.inject.Inject
 class PredictMatchUseCase @Inject constructor(
     private val repository: PredictionRepository
 ) {
-    operator fun invoke(matchId: Int): Result<MatchPrediction> = repository.getMatchPrediction(matchId)
+    suspend operator fun invoke(matchId: Int): Result<MatchPrediction> = repository.getMatchPrediction(matchId)
 
-    fun predictCustom(homeTeamId: Int, awayTeamId: Int, competitionId: Int? = null): Result<MatchPrediction> =
+    suspend fun predictCustom(homeTeamId: Int, awayTeamId: Int, competitionId: Int? = null): Result<MatchPrediction> =
         repository.predictMatch(homeTeamId, awayTeamId, competitionId)
 }

@@ -46,7 +46,7 @@ import com.footballanalytics.domain.model.UiState
 import com.footballanalytics.presentation.ui.theme.FootballAnalyticsTheme
 import com.footballanalytics.presentation.ui.utils.formatFullDateTime
 import com.footballanalytics.presentation.viewmodel.MatchDetailViewModel
-import kotlinx.coroutines.flow.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @Composable
 fun MatchDetailScreen(
@@ -68,7 +68,7 @@ fun MatchDetailScreen(
                         Icon(imageVector = androidx.compose.material.icons.Icons.Default.ArrowBack, contentDescription = "Back")
                     }},
                     colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = FootballAnalyticsTheme.colorScheme.primaryContainer
+                        containerColor = MaterialTheme.colorScheme.primaryContainer
                     ),
                     actions = {
                         IconButton(onClick = { viewModel.refreshPrediction(matchId) }) {
@@ -88,7 +88,7 @@ fun MatchDetailScreen(
                     }
                     is UiState.Error -> {
                         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                            Text(uiState.message, color = FootballAnalyticsTheme.colorScheme.error, textAlign = TextAlign.Center)
+                            Text(uiState.message, color = MaterialTheme.colorScheme.error, textAlign = TextAlign.Center)
                         }
                     }
                     is UiState.Success -> {
@@ -162,7 +162,7 @@ fun MatchHeaderCard(match: Match) {
                 Text(
                     text = match.competition.name,
                     fontSize = 14.sp,
-                    color = FootballAnalyticsTheme.colorScheme.onSurfaceVariant
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 MatchStatusBadge(status = match.status, isLive = match.status == MatchStatus.LIVE || match.status == MatchStatus.IN_PLAY)
             }
@@ -177,11 +177,11 @@ fun MatchHeaderCard(match: Match) {
                     modifier = Modifier.padding(horizontal = 16.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Text(text = "ضد", fontSize = 14.sp, color = FootballAnalyticsTheme.colorScheme.onSurfaceVariant)
+                    Text(text = "ضد", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(
                         text = formatFullDateTime(match.utcDate),
                         fontSize = 12.sp,
-                        color = FootballAnalyticsTheme.colorScheme.onSurfaceVariant
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
                 TeamView(team = match.awayTeam, isHome = false)
@@ -231,7 +231,7 @@ fun MatchScoreCard(match: Match) {
                         Text(
                             text = "الشوط الأول: $halfTimeHome - $halfTimeAway",
                             fontSize = 12.sp,
-                            color = FootballAnalyticsTheme.colorScheme.onSurfaceVariant
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
@@ -282,7 +282,7 @@ fun PredictionCard(prediction: MatchPrediction, matchId: Int) {
         modifier = Modifier.fillMaxWidth(),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
         colors = CardDefaults.cardColors(
-            containerColor = FootballAnalyticsTheme.colorScheme.secondaryContainer
+            containerColor = MaterialTheme.colorScheme.secondaryContainer
         )
     ) {
         androidx.compose.foundation.layout.Column(
@@ -305,26 +305,26 @@ fun PredictionCard(prediction: MatchPrediction, matchId: Int) {
                 Text(
                     text = "النتيجة المتوقعة",
                     fontSize = 14.sp,
-                    color = FootballAnalyticsTheme.colorScheme.onSurfaceVariant
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
                     text = "${prediction.predictedScore.homeGoals} - ${prediction.predictedScore.awayGoals}",
                     fontSize = 28.sp,
                     fontWeight = FontWeight.Bold,
-                    color = FootballAnalyticsTheme.colorScheme.primary
+                    color = MaterialTheme.colorScheme.primary
                 )
                 Text(
                     text = "نطاق: ${prediction.predictedScore.homeGoalsRange.start}-${prediction.predictedScore.homeGoalsRange.end} : ${prediction.predictedScore.awayGoalsRange.start}-${prediction.predictedScore.awayGoalsRange.end}",
                     fontSize = 12.sp,
-                    color = FootballAnalyticsTheme.colorScheme.onSurfaceVariant
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
 
             // Probabilities
             androidx.compose.foundation.layout.Column(modifier = Modifier.fillMaxWidth().padding(top = 16.dp)) {
-                ProbabilityBar(label = "فوز المضيف", probability = prediction.homeWinProbability, color = FootballAnalyticsTheme.colorScheme.primary)
-                ProbabilityBar(label = "تعادل", probability = prediction.drawProbability, color = FootballAnalyticsTheme.colorScheme.secondary)
-                ProbabilityBar(label = "فوز الضيف", probability = prediction.awayWinProbability, color = FootballAnalyticsTheme.colorScheme.tertiary)
+                ProbabilityBar(label = "فوز المضيف", probability = prediction.homeWinProbability, color = MaterialTheme.colorScheme.primary)
+                ProbabilityBar(label = "تعادل", probability = prediction.drawProbability, color = MaterialTheme.colorScheme.secondary)
+                ProbabilityBar(label = "فوز الضيف", probability = prediction.awayWinProbability, color = MaterialTheme.colorScheme.tertiary)
             }
 
             // Factors
@@ -391,7 +391,7 @@ fun FactorRow(factor: com.footballanalytics.domain.model.PredictionFactor) {
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         Text(text = factor.name, fontSize = 12.sp)
-        Text(text = factor.description, fontSize = 12.sp, color = FootballAnalyticsTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+        Text(text = factor.description, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
     }
 }
 
@@ -472,10 +472,10 @@ fun HeadToHeadSection(headToHead: HeadToHeadData) {
                 androidx.compose.foundation.layout.Column(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Text(text = "مجموع المباريات", fontSize = 12.sp, color = FootballAnalyticsTheme.colorScheme.onSurfaceVariant)
+                    Text(text = "مجموع المباريات", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(text = headToHead.numberOfMatches.toString(), fontSize = 24.sp, fontWeight = FontWeight.Bold)
                     headToHead.totalGoals?.let { goals ->
-                        Text(text = "إجمالي الأهداف: $goals", fontSize = 12.sp, color = FootballAnalyticsTheme.colorScheme.onSurfaceVariant)
+                        Text(text = "إجمالي الأهداف: $goals", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
                 H2HStat(teamName = headToHead.awayTeam.name, wins = headToHead.awayTeam.wins, draws = headToHead.awayTeam.draws, losses = headToHead.awayTeam.losses)
@@ -571,7 +571,7 @@ fun InfoRow(label: String, value: String) {
         modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
-        Text(text = label, fontSize = 14.sp, color = FootballAnalyticsTheme.colorScheme.onSurfaceVariant)
+        Text(text = label, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(text = value, fontSize = 14.sp)
     }
 }
@@ -610,10 +610,10 @@ fun TeamView(team: com.footballanalytics.domain.model.TeamScore, isHome: Boolean
 fun MatchStatusBadge(status: MatchStatus, isLive: Boolean) {
     val (text, color) = when (status) {
         MatchStatus.LIVE, MatchStatus.IN_PLAY -> "مباشرة" to Color.Red
-        MatchStatus.FINISHED -> "منتهية" to FootballAnalyticsTheme.colorScheme.primary
-        MatchStatus.SCHEDULED -> "مجدولة" to FootballAnalyticsTheme.colorScheme.onSurfaceVariant
+        MatchStatus.FINISHED -> "منتهية" to MaterialTheme.colorScheme.primary
+        MatchStatus.SCHEDULED -> "مجدولة" to MaterialTheme.colorScheme.onSurfaceVariant
         MatchStatus.POSTPONED -> "مؤجلة" to Color.Orange
-        else -> status.displayName to FootballAnalyticsTheme.colorScheme.onSurfaceVariant
+        else -> status.displayName to MaterialTheme.colorScheme.onSurfaceVariant
     }
 
     androidx.compose.material3.Badge(

@@ -7,6 +7,8 @@ import com.footballanalytics.domain.model.Match
 import com.footballanalytics.domain.model.MatchPrediction
 import com.footballanalytics.domain.model.UiState
 import com.footballanalytics.domain.usecase.GetHeadToHeadUseCase
+import com.footballanalytics.domain.usecase.GetTeamMatchesUseCase
+import com.footballanalytics.domain.usecase.GetMatchByIdUseCase
 import com.footballanalytics.domain.usecase.GetMatchesUseCase
 import com.footballanalytics.domain.usecase.PredictMatchUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -17,7 +19,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class MatchDetailViewModel @Inject constructor(
-    private val getMatchesUseCase: GetMatchesUseCase,
+    private val getMatchByIdUseCase: GetMatchByIdUseCase,
+    private val getTeamMatchesUseCase: GetTeamMatchesUseCase,
     private val getHeadToHeadUseCase: GetHeadToHeadUseCase,
     private val predictMatchUseCase: PredictMatchUseCase
 ) : ViewModel() {
@@ -39,7 +42,7 @@ class MatchDetailViewModel @Inject constructor(
         viewModelScope.launch {
             _uiState.value = UiState.Loading("جاري التحميل...")
 
-            val matchResult = getMatchesUseCase(matchId)
+            val matchResult = getMatchByIdUseCase(matchId)
             if (matchResult.isFailure) {
                 _uiState.value = UiState.Error(matchResult.exceptionOrNull()?.message ?: "فشل تحميل المباراة")
                 return
@@ -55,8 +58,8 @@ class MatchDetailViewModel @Inject constructor(
             // Load head-to-head, prediction, and recent form in parallel
             val h2hDeferred = viewModelScope.async { getHeadToHeadUseCase(match.id) }
             val predictionDeferred = viewModelScope.async { predictMatchUseCase(match.id) }
-            val homeFormDeferred = viewModelScope.async { getMatchesUseCase(limit = 5, teamId = match.homeTeam.id) }
-            val awayFormDeferred = viewModelScope.async { getMatchesUseCase(limit = 5, teamId = match.awayTeam.id) }
+            val homeFormDeferred = viewModelScope.async { getTeamMatchesUseCase(match.homeTeam.id, null, 5, null, null) }
+            val awayFormDeferred = viewModelScope.async { getTeamMatchesUseCase(match.awayTeam.id, null, 5, null, null) }
 
             val h2hResult = h2hDeferred.await()
             val predictionResult = predictionDeferred.await()
