@@ -5,8 +5,8 @@ import com.footballanalytics.data.repository.PredictionRepository
 import com.footballanalytics.data.repository.PredictionRepositoryImpl
 import com.footballanalytics.domain.repository.MatchRepository as DomainMatchRepository
 import com.footballanalytics.domain.repository.PredictionRepository as DomainPredictionRepository
-import com.google.dagger.hilt.InstallIn
-import com.google.dagger.hilt.components.SingletonComponent
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
 import dagger.Module
 import dagger.Provides
 import javax.inject.Singleton

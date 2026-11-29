@@ -7,8 +7,8 @@ import com.footballanalytics.domain.usecase.GetStandingsUseCase
 import com.footballanalytics.domain.usecase.GetTeamDetailsUseCase
 import com.footballanalytics.domain.usecase.GetTeamMatchesUseCase
 import com.footballanalytics.domain.usecase.PredictMatchUseCase
-import com.google.dagger.hilt.InstallIn
-import com.google.dagger.hilt.components.SingletonComponent
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
 import dagger.Module
 import dagger.Provides
 import javax.inject.Singleton

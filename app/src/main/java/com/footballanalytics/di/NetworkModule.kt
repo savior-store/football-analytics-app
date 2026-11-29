@@ -2,8 +2,8 @@ package com.footballanalytics.di
 
 import com.footballanalytics.data.api.FootballDataApiService
 import com.footballanalytics.data.api.TheSportsDbApiService
-import com.google.dagger.hilt.InstallIn
-import com.google.dagger.hilt.components.SingletonComponent
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.android.qualifiers.ApplicationContext
