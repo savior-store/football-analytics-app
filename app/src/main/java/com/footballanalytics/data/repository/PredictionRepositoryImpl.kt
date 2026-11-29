@@ -1,15 +1,19 @@
 package com.footballanalytics.data.repository
 
 import com.footballanalytics.data.api.FootballDataApiService
-import com.footballanalytics.data.model.footballdata.Match
-import com.footballanalytics.domain.model.*
+import com.footballanalytics.domain.model.Match
+import com.footballanalytics.domain.model.MatchPrediction
+import com.footballanalytics.domain.model.MatchResult
+import com.footballanalytics.domain.model.PredictedScore
+import com.footballanalytics.domain.model.PredictionFactor
+import com.footballanalytics.domain.model.Result as MatchOutcome
+import com.footballanalytics.domain.model.TeamAnalytics
+import com.footballanalytics.domain.model.TeamForm
 import com.footballanalytics.domain.repository.MatchRepository
 import com.footballanalytics.domain.repository.PredictionRepository
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.math.exp
-import kotlin.math.max
-import kotlin.math.min
 import kotlin.random.Random
 
 @Singleton
@@ -47,8 +51,8 @@ class PredictionRepositoryImpl @Inject constructor(
     ): Result<MatchPrediction> {
         return try {
             // Fetch recent form for both teams
-            val homeFormResult = matchRepository.getTeamMatches(homeTeamId, limit = 10)
-            val awayFormResult = matchRepository.getTeamMatches(awayTeamId, limit = 10)
+            val homeFormResult = matchRepository.getTeamMatches(homeTeamId, null, 10, null, null)
+            val awayFormResult = matchRepository.getTeamMatches(awayTeamId, null, 10, null, null)
 
             if (homeFormResult.isFailure || awayFormResult.isFailure) {
                 return Result.failure(Exception("Failed to fetch team form data"))
@@ -65,8 +69,8 @@ class PredictionRepositoryImpl @Inject constructor(
             val homeAdvantage = 0.15f // ~15% boost for home team
 
             // Poisson-based prediction
-            val lambdaHome = max(0.1f, homeStrength.attack * awayStrength.defense * (1 + homeAdvantage))
-            val lambdaAway = max(0.1f, awayStrength.attack * homeStrength.defense * (1 - homeAdvantage * 0.5))
+            val lambdaHome = maxOf(0.1f, homeStrength.attack * awayStrength.defense * (1 + homeAdvantage))
+            val lambdaAway = maxOf(0.1f, awayStrength.attack * homeStrength.defense * (1 - homeAdvantage * 0.5))
 
             // Calculate probabilities for 0-5 goals
             val maxGoals = 6
@@ -112,7 +116,7 @@ class PredictionRepositoryImpl @Inject constructor(
             }
 
             // Confidence based on probability spread
-            val confidence = (max(homeWinProb, max(drawProb, awayWinProb)) - 0.33) * 3 // Normalize to 0-1
+            val confidence = (maxOf(homeWinProb, maxOf(drawProb, awayWinProb)) - 0.33) * 3 // Normalize to 0-1
 
             // Factors
             val factors = buildPredictionFactors(homeStrength, awayStrength, homeAdvantage)
@@ -125,10 +129,10 @@ class PredictionRepositoryImpl @Inject constructor(
                 predictedScore = PredictedScore(
                     homeGoals = predictedHome,
                     awayGoals = predictedAway,
-                    homeGoalsRange = max(0, predictedHome - 1) .. min(5, predictedHome + 1),
-                    awayGoalsRange = max(0, predictedAway - 1) .. min(5, predictedAway + 1)
+                    homeGoalsRange = maxOf(0, predictedHome - 1)..minOf(5, predictedHome + 1),
+                    awayGoalsRange = maxOf(0, predictedAway - 1)..minOf(5, predictedAway + 1)
                 ),
-                confidence = confidence.coerceIn(0.0f, 1.0f),
+                confidence = confidence.toFloat().coerceIn(0f, 1f),
                 factors = factors,
                 timestamp = System.currentTimeMillis()
             )
@@ -157,7 +161,7 @@ class PredictionRepositoryImpl @Inject constructor(
 
     override suspend fun getTeamForm(teamId: Int, lastNMatches: Int): Result<TeamForm> {
         return try {
-            val result = matchRepository.getTeamMatches(teamId, limit = lastNMatches, status = "FINISHED")
+            val result = matchRepository.getTeamMatches(teamId, "FINISHED", lastNMatches, null, null)
             if (result.isFailure) {
                 return Result.failure(result.exceptionOrNull()!!)
             }
@@ -171,9 +175,9 @@ class PredictionRepositoryImpl @Inject constructor(
                 val opponentName = if (isHome) match.awayTeam.name else match.homeTeam.name
 
                 val resultType = when {
-                    goalsFor > goalsAgainst -> Result.WIN
-                    goalsFor == goalsAgainst -> Result.DRAW
-                    else -> Result.LOSS
+                    goalsFor > goalsAgainst -> MatchOutcome.WIN
+                    goalsFor == goalsAgainst -> MatchOutcome.DRAW
+                    else -> MatchOutcome.LOSS
                 }
 
                 MatchResult(
@@ -189,9 +193,9 @@ class PredictionRepositoryImpl @Inject constructor(
             }
 
             val formString = recentResults.map { when (it.result) {
-                Result.WIN -> "W"
-                Result.DRAW -> "D"
-                Result.LOSS -> "L"
+                MatchOutcome.WIN -> "W"
+                MatchOutcome.DRAW -> "D"
+                MatchOutcome.LOSS -> "L"
             } }.joinToString("")
 
             val goalsScored = recentResults.sumOf { it.goalsFor }
@@ -262,7 +266,7 @@ class PredictionRepositoryImpl @Inject constructor(
         // Normalize against league average (assumed 1.4 goals per game)
         val leagueAvgGoals = 1.4f
         val attack = (avgGoalsScored / leagueAvgGoals).coerceIn(0.3f, 3.0f)
-        val defense = (leagueAvgGoals / max(avgGoalsConceded, 0.5f)).coerceIn(0.3f, 3.0f)
+        val defense = (leagueAvgGoals / maxOf(avgGoalsConceded, 0.5f)).coerceIn(0.3f, 3.0f)
 
         return TeamStrength(attack, defense, formFactor)
     }

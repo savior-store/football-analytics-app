@@ -3,16 +3,17 @@ package com.footballanalytics.data.repository
 import com.footballanalytics.data.api.FootballDataApiService
 import com.footballanalytics.data.api.TheSportsDbApiService
 import com.footballanalytics.data.model.footballdata.toDomain
-import com.footballanalytics.domain.model.Match
-import com.footballanalytics.domain.model.Team
+import com.footballanalytics.data.model.thesportsdb.toDomain
 import com.footballanalytics.domain.model.Competition
+import com.footballanalytics.domain.model.HeadToHeadData
+import com.footballanalytics.domain.model.Match
 import com.footballanalytics.domain.model.Player
 import com.footballanalytics.domain.model.Standing
+import com.footballanalytics.domain.model.Team
 import com.footballanalytics.domain.repository.MatchRepository as DomainMatchRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import javax.inject.Inject
-import retrofit2.Response
 
 class MatchRepository @Inject constructor(
     private val footballDataApi: FootballDataApiService,
@@ -139,7 +140,7 @@ class MatchRepository @Inject constructor(
         return try {
             val response = footballDataApi.getCompetitionTeams(authToken, competitionId, season)
             if (response.isSuccessful && response.body() != null) {
-                Result.success(response.body()!!.teams.map { it.toDomain() })
+                Result.success(response.body()!!.teams!!.map { it.toDomain() })
             } else {
                 // Fallback to TheSportsDB
                 getTeamsFromSportsDb(competitionId)
@@ -153,7 +154,7 @@ class MatchRepository @Inject constructor(
         return try {
             val response = sportsDbApi.getTeamsByLeague(leagueName)
             if (response.isSuccessful && response.body()?.teams != null) {
-                Result.success(response.body()!!.teams.map { it.toDomain() })
+                Result.success(response.body()!!.teams!!.map { it.toDomain() })
             } else {
                 Result.failure(Exception("Failed to fetch teams from TheSportsDB"))
             }
@@ -195,7 +196,7 @@ class MatchRepository @Inject constructor(
             val response = footballDataApi.getCompetitionStandings(authToken, competitionId, season)
             if (response.isSuccessful && response.body() != null) {
                 val standings = response.body()!!.standings
-                    .flatMap { it.table.map { it.toDomain(it.position) } }
+                    .flatMap { table -> table.table.map { it.toDomain() } }
                 Result.success(standings)
             } else {
                 Result.failure(Exception("Failed to fetch standings: ${response.code()}"))
