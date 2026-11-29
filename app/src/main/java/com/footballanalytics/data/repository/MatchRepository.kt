@@ -2,7 +2,7 @@ package com.footballanalytics.data.repository
 
 import com.footballanalytics.data.api.FootballDataApiService
 import com.footballanalytics.data.api.TheSportsDbApiService
-import com.footballanalytics.data.model.footballdata.*
+import com.footballanalytics.data.model.footballdata.toDomain
 import com.footballanalytics.domain.model.Match
 import com.footballanalytics.domain.model.Team
 import com.footballanalytics.domain.model.Competition
@@ -56,11 +56,11 @@ class MatchRepository @Inject constructor(
     // ==================== Matches ====================
 
     override suspend fun getMatches(
-        competitionId: String? = null,
-        dateFrom: String? = null,
-        dateTo: String? = null,
-        status: String? = null,
-        limit: Int? = null
+        competitionId: String?,
+        dateFrom: String?,
+        dateTo: String?,
+        status: String?,
+        limit: Int?
     ): Result<List<Match>> {
         return try {
             val response = if (competitionId != null) {
@@ -109,10 +109,10 @@ class MatchRepository @Inject constructor(
 
     override suspend fun getTeamMatches(
         teamId: Int,
-        status: String? = null,
-        limit: Int? = null,
-        dateFrom: String? = null,
-        dateTo: String? = null
+        status: String?,
+        limit: Int?,
+        dateFrom: String?,
+        dateTo: String?
     ): Result<List<Match>> {
         return try {
             val response = footballDataApi.getTeamMatches(
@@ -135,7 +135,7 @@ class MatchRepository @Inject constructor(
 
     // ==================== Teams ====================
 
-    override suspend fun getTeams(competitionId: String, season: Int? = null): Result<List<Team>> {
+    override suspend fun getTeams(competitionId: String, season: Int?): Result<List<Team>> {
         return try {
             val response = footballDataApi.getCompetitionTeams(authToken, competitionId, season)
             if (response.isSuccessful && response.body() != null) {
@@ -190,7 +190,7 @@ class MatchRepository @Inject constructor(
 
     // ==================== Standings ====================
 
-    override suspend fun getStandings(competitionId: String, season: Int? = null): Result<List<Standing>> {
+    override suspend fun getStandings(competitionId: String, season: Int?): Result<List<Standing>> {
         return try {
             val response = footballDataApi.getCompetitionStandings(authToken, competitionId, season)
             if (response.isSuccessful && response.body() != null) {

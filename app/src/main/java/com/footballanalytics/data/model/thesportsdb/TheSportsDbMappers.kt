@@ -1,9 +1,12 @@
 package com.footballanalytics.data.model.thesportsdb
 
-import com.footballanalytics.domain.model.*
+import com.footballanalytics.domain.model.Match as DomainMatch
+import com.footballanalytics.domain.model.MatchStatus
+import com.footballanalytics.domain.model.Standing
+import com.footballanalytics.domain.model.Team as DomainTeam
 
-fun Team.toDomain(): Team {
-    return Team(
+fun Team.toDomain(): DomainTeam {
+    return DomainTeam(
         id = idTeam.toIntOrNull() ?: 0,
         name = strTeam,
         shortName = strTeamShort,
@@ -17,7 +20,7 @@ fun Team.toDomain(): Team {
     )
 }
 
-fun Event.toDomain(): Match {
+fun Event.toDomain(): DomainMatch {
     val homeScore = intHomeScore?.toIntOrNull()
     val awayScore = intAwayScore?.toIntOrNull()
     val status = when (strStatus) {
@@ -27,7 +30,7 @@ fun Event.toDomain(): Match {
         else -> com.footballanalytics.domain.model.MatchStatus.SCHEDULED
     }
 
-    return Match(
+    return DomainMatch(
         id = idEvent.toIntOrNull() ?: 0,
         utcDate = "${dateEvent}T${strTime ?: "00:00"}:00Z",
         status = status,
