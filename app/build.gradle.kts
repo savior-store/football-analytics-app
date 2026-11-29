@@ -123,7 +123,6 @@ dependencies {
     // ML - TensorFlow Lite
     implementation("org.tensorflow:tensorflow-lite:2.16.1")
     implementation("org.tensorflow:tensorflow-lite-support:0.4.4")
-    implementation("org.tensorflow:tensorflow-lite-metadata:2.16.1")
 
     // Charts
     implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")
