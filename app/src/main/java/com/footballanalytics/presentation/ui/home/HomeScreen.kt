@@ -9,6 +9,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -125,13 +129,14 @@ fun HomeScreen(
                             )
                         }
 
-                        if (selectedCompetition != null) {
+                        val selected = selectedCompetition
+                        if (selected != null) {
                             if (data.liveMatches.isNotEmpty()) {
                                 LiveMatchesSection(matches = data.liveMatches, onMatchClick = onMatchClick)
                             }
 
                             MatchesSection(
-                                title = "مباريات ${selectedCompetition.name}",
+                                title = "مباريات ${selected.name}",
                                 matches = data.matches,
                                 onMatchClick = onMatchClick
                             )
@@ -142,7 +147,7 @@ fun HomeScreen(
                             modifier = Modifier.fillMaxSize(),
                             contentAlignment = Alignment.Center
                         ) {
-                            Text(uiState.message)
+                            Text(state.message)
                         }
                     }
                 }
@@ -395,7 +400,7 @@ fun MatchCard(
 }
 
 @Composable
-fun TeamView(team: com.footballanalytics.domain.model.TeamScore, score: Int?, isHome: Boolean) {
+fun RowScope.TeamView(team: com.footballanalytics.domain.model.TeamScore, score: Int?, isHome: Boolean) {
     Row(
         modifier = Modifier.weight(1f),
         horizontalArrangement = if (isHome) Arrangement.End else Arrangement.Start,

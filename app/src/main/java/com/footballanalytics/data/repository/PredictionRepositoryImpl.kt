@@ -70,7 +70,7 @@ class PredictionRepositoryImpl @Inject constructor(
 
             // Poisson-based prediction
             val lambdaHome = maxOf(0.1f, homeStrength.attack * awayStrength.defense * (1 + homeAdvantage))
-            val lambdaAway = maxOf(0.1f, awayStrength.attack * homeStrength.defense * (1 - homeAdvantage * 0.5))
+            val lambdaAway = maxOf(0.1f, awayStrength.attack * homeStrength.defense * (1 - homeAdvantage * 0.5f))
 
             // Calculate probabilities for 0-5 goals
             val maxGoals = 6
