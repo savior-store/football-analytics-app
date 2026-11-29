@@ -1,16 +1,13 @@
 package com.footballanalytics.data.model.thesportsdb
 
 import com.squareup.moshi.Json
-import kotlinx.serialization.Serializable
 
 // ==================== TheSportsDB Models ====================
 
-@Serializable
 data class LeaguesResponse(
     @Json(name = "leagues") val leagues: List<League>?
 )
 
-@Serializable
 data class League(
     @Json(name = "idLeague") val idLeague: String,
     @Json(name = "strLeague") val strLeague: String,
@@ -24,17 +21,14 @@ data class League(
     @Json(name = "strCurrentSeason") val strCurrentSeason: String?
 )
 
-@Serializable
 data class LeagueDetailsResponse(
     @Json(name = "leagues") val leagues: List<League>?
 )
 
-@Serializable
 data class EventsResponse(
     @Json(name = "events") val events: List<Event>?
 )
 
-@Serializable
 data class Event(
     @Json(name = "idEvent") val idEvent: String,
     @Json(name = "idSoccerXML") val idSoccerXML: String?,
@@ -81,12 +75,10 @@ data class Event(
     @Json(name = "strLocked") val strLocked: String?
 )
 
-@Serializable
 data class TableResponse(
     @Json(name = "table") val table: List<TableEntry>?
 )
 
-@Serializable
 data class TableEntry(
     @Json(name = "idTeam") val idTeam: String,
     @Json(name = "intRank") val intRank: String,
@@ -103,12 +95,10 @@ data class TableEntry(
     @Json(name = "strDescription") val strDescription: String?
 )
 
-@Serializable
 data class TeamsResponse(
     @Json(name = "teams") val teams: List<Team>?
 )
 
-@Serializable
 data class Team(
     @Json(name = "idTeam") val idTeam: String,
     @Json(name = "idSoccerXML") val idSoccerXML: String?,
@@ -158,17 +148,14 @@ data class Team(
     @Json(name = "strKeywords") val strKeywords: String?
 )
 
-@Serializable
 data class TeamDetailsResponse(
     @Json(name = "teams") val teams: List<Team>?
 )
 
-@Serializable
 data class PlayerDetailsResponse(
     @Json(name = "players") val players: List<Player>?
 )
 
-@Serializable
 data class Player(
     @Json(name = "idPlayer") val idPlayer: String,
     @Json(name = "idTeam") val idTeam: String?,
@@ -194,7 +181,6 @@ data class Player(
     @Json(name = "strWage") val strWage: String?
 )
 
-@Serializable
 data class PlayersResponse(
     @Json(name = "player") val player: List<Player>?
 )

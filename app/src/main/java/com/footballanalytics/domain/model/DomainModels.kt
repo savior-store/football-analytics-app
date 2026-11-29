@@ -1,10 +1,8 @@
 package com.footballanalytics.domain.model
 
-import kotlinx.serialization.Serializable
 
 // ==================== Core Domain Models ====================
 
-@Serializable
 data class Competition(
     val id: Int,
     val name: String,
@@ -16,7 +14,6 @@ data class Competition(
     val lastUpdated: String
 )
 
-@Serializable
 data class Area(
     val id: Int,
     val name: String,
@@ -24,7 +21,6 @@ data class Area(
     val flag: String?
 )
 
-@Serializable
 data class Season(
     val id: Int,
     val startDate: String,
@@ -33,7 +29,6 @@ data class Season(
     val winner: TeamRef?
 )
 
-@Serializable
 data class TeamRef(
     val id: Int,
     val name: String,
@@ -42,7 +37,6 @@ data class TeamRef(
     val crest: String?
 )
 
-@Serializable
 data class Team(
     val id: Int,
     val name: String,
@@ -56,7 +50,6 @@ data class Team(
     val lastUpdated: String
 )
 
-@Serializable
 data class Player(
     val id: Int,
     val name: String,
@@ -66,7 +59,6 @@ data class Player(
     val shirtNumber: Int?
 )
 
-@Serializable
 data class Match(
     val id: Int,
     val utcDate: String,
@@ -83,7 +75,6 @@ data class Match(
     val season: Season? = null
 )
 
-@Serializable
 data class TeamScore(
     val id: Int,
     val name: String,
@@ -93,7 +84,6 @@ data class TeamScore(
     val score: Int?
 )
 
-@Serializable
 data class Score(
     val winner: String?, // HOME_TEAM, AWAY_TEAM, DRAW
     val duration: String?, // REGULAR, EXTRA_TIME, PENALTY_SHOOTOUT
@@ -101,20 +91,17 @@ data class Score(
     val halfTime: ScoreDetail?
 )
 
-@Serializable
 data class ScoreDetail(
     val home: Int?,
     val away: Int?
 )
 
-@Serializable
 data class Odds(
     val homeWin: Float?,
     val draw: Float?,
     val awayWin: Float?
 )
 
-@Serializable
 data class CompetitionRef(
     val id: Int,
     val name: String,
@@ -122,7 +109,6 @@ data class CompetitionRef(
     val emblem: String?
 )
 
-@Serializable
 data class Standing(
     val position: Int,
     val team: TeamRef,
@@ -137,7 +123,6 @@ data class Standing(
     val goalDifference: Int
 )
 
-@Serializable
 data class HeadToHeadData(
     val numberOfMatches: Int,
     val totalGoals: Int?,
@@ -146,7 +131,6 @@ data class HeadToHeadData(
     val matches: List<Match>
 )
 
-@Serializable
 data class Head2HeadTeam(
     val id: Int,
     val name: String,
@@ -177,7 +161,6 @@ enum class MatchStatus(val apiValue: String, val displayName: String) {
 
 // ==================== Prediction Models ====================
 
-@Serializable
 data class MatchPrediction(
     val matchId: Int,
     val homeWinProbability: Float,
@@ -189,7 +172,6 @@ data class MatchPrediction(
     val timestamp: Long
 )
 
-@Serializable
 data class PredictedScore(
     val homeGoals: Int,
     val awayGoals: Int,
@@ -197,7 +179,6 @@ data class PredictedScore(
     val awayGoalsRange: IntRange
 )
 
-@Serializable
 data class PredictionFactor(
     val name: String,
     val weight: Float,
@@ -205,7 +186,6 @@ data class PredictionFactor(
     val value: Float
 )
 
-@Serializable
 data class TeamForm(
     val teamId: Int,
     val lastMatches: List<MatchResult>,
@@ -215,7 +195,6 @@ data class TeamForm(
     val formString: String // e.g., "WDLWW"
 )
 
-@Serializable
 data class MatchResult(
     val matchId: Int,
     val isHome: Boolean,
@@ -233,7 +212,6 @@ enum class Result {
 
 // ==================== Analytics Models ====================
 
-@Serializable
 data class TeamAnalytics(
     val teamId: Int,
     val teamName: String,
@@ -246,7 +224,6 @@ data class TeamAnalytics(
     val disciplinaryRecord: DisciplinaryRecord
 )
 
-@Serializable
 data class TeamStats(
     val played: Int,
     val won: Int,
@@ -262,7 +239,6 @@ data class TeamStats(
     val failedToScore: Int
 )
 
-@Serializable
 data class PlayerStat(
     val player: Player,
     val goals: Int,
@@ -272,7 +248,6 @@ data class PlayerStat(
     val rating: Float?
 )
 
-@Serializable
 data class DisciplinaryRecord(
     val yellowCards: Int,
     val redCards: Int,
@@ -280,7 +255,6 @@ data class DisciplinaryRecord(
     val foulsSuffered: Int
 )
 
-@Serializable
 data class LeagueAnalytics(
     val competitionId: Int,
     val competitionName: String,
@@ -297,7 +271,6 @@ data class LeagueAnalytics(
     val highestScoringMatches: List<Match>
 )
 
-@Serializable
 data class TeamCleanSheet(
     val team: TeamRef,
     val cleanSheets: Int,
@@ -313,7 +286,6 @@ sealed interface UiState<out T> {
     data class Empty<T>(val message: String) : UiState<T>
 }
 
-@Serializable
 data class FilterOptions(
     val selectedCompetitions: List<Int> = emptyList(),
     val selectedTeams: List<Int> = emptyList(),
@@ -332,7 +304,6 @@ enum class SortOption(val displayName: String) {
 
 // ==================== Notification Models ====================
 
-@Serializable
 data class MatchNotification(
     val id: String,
     val matchId: Int,

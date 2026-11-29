@@ -1,25 +1,21 @@
 package com.footballanalytics.data.model.footballdata
 
 import com.squareup.moshi.Json
-import kotlinx.serialization.Serializable
 
 // ==================== Base Response Models ====================
 
-@Serializable
 data class CompetitionsResponse(
     @Json(name = "filters") val filters: Filters?,
     @Json(name = "competitions") val competitions: List<Competition>,
     @Json(name = "resultSet") val resultSet: ResultSet?
 )
 
-@Serializable
 data class MatchesResponse(
     @Json(name = "filters") val filters: MatchFilters?,
     @Json(name = "matches") val matches: List<Match>,
     @Json(name = "resultSet") val resultSet: ResultSet?
 )
 
-@Serializable
 data class StandingsResponse(
     @Json(name = "filters") val filters: StandingsFilters?,
     @Json(name = "competition") val competition: CompetitionRef?,
@@ -27,26 +23,22 @@ data class StandingsResponse(
     @Json(name = "standings") val standings: List<StandingTable>
 )
 
-@Serializable
 data class TeamsResponse(
     @Json(name = "filters") val filters: TeamFilters?,
     @Json(name = "teams") val teams: List<Team>,
     @Json(name = "resultSet") val resultSet: ResultSet?
 )
 
-@Serializable
 data class TeamDetailsResponse(
     @Json(name = "team") val team: TeamDetail,
     @Json(name = "squad") val squad: List<Player>?
 )
 
-@Serializable
 data class MatchDetailsResponse(
     @Json(name = "match") val match: MatchDetail,
     @Json(name = "head2head") val head2head: Head2Head?
 )
 
-@Serializable
 data class AreasResponse(
     @Json(name = "areas") val areas: List<Area>,
     @Json(name = "resultSet") val resultSet: ResultSet?
@@ -54,7 +46,6 @@ data class AreasResponse(
 
 // ==================== Core Models ====================
 
-@Serializable
 data class Competition(
     @Json(name = "id") val id: Int,
     @Json(name = "area") val area: Area,
@@ -68,7 +59,6 @@ data class Competition(
     @Json(name = "lastUpdated") val lastUpdated: String
 )
 
-@Serializable
 data class CompetitionRef(
     @Json(name = "id") val id: Int,
     @Json(name = "name") val name: String,
@@ -77,7 +67,6 @@ data class CompetitionRef(
     @Json(name = "emblem") val emblem: String?
 )
 
-@Serializable
 data class Season(
     @Json(name = "id") val id: Int,
     @Json(name = "startDate") val startDate: String,
@@ -86,7 +75,6 @@ data class Season(
     @Json(name = "winner") val winner: TeamRef? = null
 )
 
-@Serializable
 data class TeamRef(
     @Json(name = "id") val id: Int,
     @Json(name = "name") val name: String,
@@ -95,7 +83,6 @@ data class TeamRef(
     @Json(name = "crest") val crest: String?
 )
 
-@Serializable
 data class Area(
     @Json(name = "id") val id: Int,
     @Json(name = "name") val name: String,
@@ -103,7 +90,6 @@ data class Area(
     @Json(name = "flag") val flag: String?
 )
 
-@Serializable
 data class Team(
     @Json(name = "id") val id: Int,
     @Json(name = "area") val area: Area,
@@ -120,7 +106,6 @@ data class Team(
     @Json(name = "lastUpdated") val lastUpdated: String
 )
 
-@Serializable
 data class TeamDetail(
     @Json(name = "id") val id: Int,
     @Json(name = "area") val area: Area,
@@ -139,7 +124,6 @@ data class TeamDetail(
     @Json(name = "lastUpdated") val lastUpdated: String
 )
 
-@Serializable
 data class Player(
     @Json(name = "id") val id: Int,
     @Json(name = "name") val name: String,
@@ -150,7 +134,6 @@ data class Player(
     @Json(name = "role") val role: String? = null
 )
 
-@Serializable
 data class Staff(
     @Json(name = "id") val id: Int,
     @Json(name = "firstName") val firstName: String,
@@ -162,13 +145,11 @@ data class Staff(
     @Json(name = "contract") val contract: Contract?
 )
 
-@Serializable
 data class Contract(
     @Json(name = "start") val start: String?,
     @Json(name = "until") val until: String?
 )
 
-@Serializable
 data class Match(
     @Json(name = "id") val id: Int,
     @Json(name = "utcDate") val utcDate: String,
@@ -185,7 +166,6 @@ data class Match(
     @Json(name = "competition") val competition: CompetitionRef?
 )
 
-@Serializable
 data class MatchDetail(
     @Json(name = "id") val id: Int,
     @Json(name = "utcDate") val utcDate: String,
@@ -203,7 +183,6 @@ data class MatchDetail(
     @Json(name = "season") val season: Season?
 )
 
-@Serializable
 data class TeamScore(
     @Json(name = "id") val id: Int,
     @Json(name = "name") val name: String,
@@ -213,7 +192,6 @@ data class TeamScore(
     @Json(name = "score") val score: Int?
 )
 
-@Serializable
 data class Score(
     @Json(name = "winner") val winner: String?, // HOME_TEAM, AWAY_TEAM, DRAW
     @Json(name = "duration") val duration: String?, // REGULAR, EXTRA_TIME, PENALTY_SHOOTOUT
@@ -221,13 +199,11 @@ data class Score(
     @Json(name = "halfTime") val halfTime: ScoreDetail?
 )
 
-@Serializable
 data class ScoreDetail(
     @Json(name = "home") val home: Int?,
     @Json(name = "away") val away: Int?
 )
 
-@Serializable
 data class Odds(
     @Json(name = "msg") val msg: String?,
     @Json(name = "homeWin") val homeWin: Float?,
@@ -238,7 +214,6 @@ data class Odds(
     @Json(name = "awayWinFloat") val awayWinFloat: Float?
 )
 
-@Serializable
 data class Referee(
     @Json(name = "id") val id: Int,
     @Json(name = "name") val name: String,
@@ -246,7 +221,6 @@ data class Referee(
     @Json(name = "nationality") val nationality: String?
 )
 
-@Serializable
 data class StandingTable(
     @Json(name = "stage") val stage: String?,
     @Json(name = "type") val type: String,
@@ -254,7 +228,6 @@ data class StandingTable(
     @Json(name = "table") val table: List<StandingEntry>
 )
 
-@Serializable
 data class StandingEntry(
     @Json(name = "position") val position: Int,
     @Json(name = "team") val team: TeamRef,
@@ -269,7 +242,6 @@ data class StandingEntry(
     @Json(name = "goalDifference") val goalDifference: Int
 )
 
-@Serializable
 data class Head2Head(
     @Json(name = "numberOfMatches") val numberOfMatches: Int,
     @Json(name = "totalGoals") val totalGoals: Int?,
@@ -278,7 +250,6 @@ data class Head2Head(
     @Json(name = "matches") val matches: List<Match>
 )
 
-@Serializable
 data class Head2HeadTeam(
     @Json(name = "id") val id: Int,
     @Json(name = "name") val name: String,
@@ -289,14 +260,12 @@ data class Head2HeadTeam(
 
 // ==================== Filter Models ====================
 
-@Serializable
 data class Filters(
     @Json(name = "areas") val areas: List<String>?,
     @Json(name = "plan") val plan: List<String>?,
     @Json(name = "permission") val permission: List<String>?
 )
 
-@Serializable
 data class MatchFilters(
     @Json(name = "dateFrom") val dateFrom: String?,
     @Json(name = "dateTo") val dateTo: String?,
@@ -307,20 +276,17 @@ data class MatchFilters(
     @Json(name = "limit") val limit: Int?
 )
 
-@Serializable
 data class StandingsFilters(
     @Json(name = "season") val season: String?,
     @Json(name = "matchday") val matchday: Int?,
     @Json(name = "permission") val permission: List<String>?
 )
 
-@Serializable
 data class TeamFilters(
     @Json(name = "permission") val permission: List<String>?,
     @Json(name = "season") val season: String?
 )
 
-@Serializable
 data class ResultSet(
     @Json(name = "count") val count: Int,
     @Json(name = "competitions") val competitions: Int?,
@@ -356,7 +322,6 @@ enum class MatchStatus(val apiValue: String) {
 /**
  * Simplified match model for UI
  */
-@Serializable
 data class UiMatch(
     val id: Int,
     val utcDate: String,
@@ -371,7 +336,6 @@ data class UiMatch(
     val competition: UiCompetitionRef
 )
 
-@Serializable
 data class UiTeamScore(
     val id: Int,
     val name: String,
@@ -381,7 +345,6 @@ data class UiTeamScore(
     val score: Int?
 )
 
-@Serializable
 data class UiScore(
     val winner: String?,
     val duration: String?,
@@ -389,20 +352,17 @@ data class UiScore(
     val halfTime: UiScoreDetail?
 )
 
-@Serializable
 data class UiScoreDetail(
     val home: Int?,
     val away: Int?
 )
 
-@Serializable
 data class UiOdds(
     val homeWin: Float?,
     val draw: Float?,
     val awayWin: Float?
 )
 
-@Serializable
 data class UiCompetitionRef(
     val id: Int,
     val name: String,

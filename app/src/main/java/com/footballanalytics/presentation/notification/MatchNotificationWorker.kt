@@ -7,21 +7,17 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
+import com.footballanalytics.BuildConfig
 import com.footballanalytics.R
 import com.footballanalytics.data.api.FootballDataApiService
 import com.footballanalytics.data.model.footballdata.Match
-import com.footballanalytics.domain.model.MatchStatus
-import kotlinx.coroutines.flow.collect
-import javax.inject.Inject
-import dagger.hilt.android.HiltWorker
-import dagger.hilt.android.qualifiers.ApplicationContext
+import okhttp3.OkHttpClient
+import retrofit2.Retrofit
+import retrofit2.converter.moshi.MoshiConverterFactory
 
-@HiltWorker
-class MatchNotificationWorker @Inject constructor(
-    @ApplicationContext context: Context,
-    params: WorkerParameters,
-    private val apiService: FootballDataApiService,
-    private val authToken: String
+class MatchNotificationWorker(
+    context: Context,
+    params: WorkerParameters
 ) : CoroutineWorker(context, params) {
 
     companion object {
@@ -31,44 +27,45 @@ class MatchNotificationWorker @Inject constructor(
 
     override suspend fun doWork(): Result {
         return try {
-            // Check for live matches and send notifications for important events
-            val response = apiService.getMatches(authToken, status = "LIVE", limit = 50)
-            
-            if (response.isSuccessful && response.body()?.matches != null) {
-                val liveMatches = response.body()!!.matches
-                    .filter { it.status == "LIVE" || it.status == "IN_PLAY" }
-                
-                for (match in liveMatches) {
-                    checkAndNotifyMatchEvents(match)
-                }
+            val token = BuildConfig.FOOTBALL_DATA_API_KEY
+            if (token.isBlank()) return Result.success()
+
+            val api = Retrofit.Builder()
+                .baseUrl(FootballDataApiService.BASE_URL)
+                .client(OkHttpClient.Builder().build())
+                .addConverterFactory(MoshiConverterFactory.create())
+                .build()
+                .create(FootballDataApiService::class.java)
+
+            val response = api.getMatches(token, status = "LIVE", limit = 50)
+            if (response.isSuccessful) {
+                response.body()?.matches
+                    ?.filter { it.status == "LIVE" || it.status == "IN_PLAY" }
+                    ?.forEach { checkAndNotifyMatchEvents(it) }
             }
-            
             Result.success()
         } catch (e: Exception) {
-            Result.failure(e)
+            Result.retry()
         }
     }
 
     private fun checkAndNotifyMatchEvents(match: Match) {
-        // In a real implementation, you would:
-        // 1. Compare with previous state (stored in DataStore/Room)
-        // 2. Detect events: goals, cards, half-time, full-time
-        // 3. Send appropriate notifications
-        
-        // For now, just notify about live matches starting
-        val notificationManager = applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        createNotificationChannel(notificationManager)
-        
+        val manager = applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        createNotificationChannel(manager)
+
+        val home = match.score.fullTime.home ?: 0
+        val away = match.score.fullTime.away ?: 0
+
         val notification = NotificationCompat.Builder(applicationContext, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle("مباراة مباشرة: ${match.homeTeam.name} vs ${match.awayTeam.name}")
-            .setContentText("النتيجة: ${match.score.fullTime.home ?: 0} - ${match.score.fullTime.away ?: 0}")
+            .setContentTitle("مباراة مباشرة: ${match.homeTeam.name} ضد ${match.awayTeam.name}")
+            .setContentText("النتيجة: $home - $away")
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setCategory(NotificationCompat.CATEGORY_EVENT)
             .setAutoCancel(true)
             .build()
-        
-        notificationManager.notify(match.id, notification)
+
+        manager.notify(match.id, notification)
     }
 
     private fun createNotificationChannel(manager: NotificationManager) {
@@ -78,7 +75,7 @@ class MatchNotificationWorker @Inject constructor(
                 "تنبيهات المباريات",
                 NotificationManager.IMPORTANCE_HIGH
             ).apply {
-                description = "إشعارات للأهداف والبطاقات وأحداث المباريات المهمة"
+                description = "إشعارات للأهداف والبطاقات وأحداث المباريات"
                 enableVibration(true)
             }
             manager.createNotificationChannel(channel)
