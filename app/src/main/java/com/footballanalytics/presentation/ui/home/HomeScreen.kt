@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -57,10 +58,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.Icons
+
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.material3.BadgeDefaults
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -428,7 +429,7 @@ fun RowScope.TeamView(team: com.footballanalytics.domain.model.TeamScore, score:
                 fontWeight = FontWeight.Medium,
                 textAlign = if (isHome) TextAlign.End else TextAlign.Start,
                 maxLines = 1,
-                overflow = androidx.compose.ui.text.TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis
             )
         }
         if (isHome) {
@@ -455,16 +456,13 @@ fun MatchStatusBadge(status: MatchStatus, isLive: Boolean) {
         else -> status.displayName to MaterialTheme.colorScheme.onSurfaceVariant
     }
 
-    androidx.compose.material3.Badge(
-        badgeContent = {
-            Text(text = text, fontSize = 10.sp, color = Color.White)
-        },
-        modifier = Modifier.padding(4.dp),
-        colors = androidx.compose.material3.BadgeDefaults.badgeColors(
-            containerColor = color
-        )
+    Box(
+        modifier = Modifier
+            .clip(RoundedCornerShape(4.dp))
+            .background(color)
+            .padding(horizontal = 6.dp, vertical = 2.dp)
     ) {
-        Box() // Empty box for badge anchor
+        Text(text = text, fontSize = 10.sp, color = Color.White)
     }
 }
 

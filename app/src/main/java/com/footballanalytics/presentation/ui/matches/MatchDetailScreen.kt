@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -47,7 +48,17 @@ import com.footballanalytics.presentation.ui.theme.FootballAnalyticsTheme
 import com.footballanalytics.presentation.ui.utils.formatFullDateTime
 import com.footballanalytics.presentation.viewmodel.MatchDetailViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.MaterialTheme
 
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.material3.BadgeDefaults
+import androidx.compose.material3.HorizontalDivider
+
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MatchDetailScreen(
     matchId: Int,
@@ -55,6 +66,7 @@ fun MatchDetailScreen(
 ) {
     val viewModel: MatchDetailViewModel = viewModel()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val state: UiState<MatchDetailViewModel.MatchDetailData> = uiState
 
     FootballAnalyticsTheme {
         Box(modifier = modifier.fillMaxSize()) {
@@ -65,7 +77,7 @@ fun MatchDetailScreen(
                 TopAppBar(
                     title = { Text("تفاصيل المباراة", fontWeight = FontWeight.Bold) },
                     navigationIcon = { IconButton(onClick = { /* navigate back */ }) {
-                        Icon(imageVector = androidx.compose.material.icons.Icons.Default.ArrowBack, contentDescription = "Back")
+                        Icon(imageVector = Icons.Default.ArrowBack, contentDescription = "Back")
                     }},
                     colors = TopAppBarDefaults.topAppBarColors(
                         containerColor = MaterialTheme.colorScheme.primaryContainer
@@ -73,14 +85,14 @@ fun MatchDetailScreen(
                     actions = {
                         IconButton(onClick = { viewModel.refreshPrediction(matchId) }) {
                             Icon(
-                                imageVector = androidx.compose.material.icons.Icons.Default.AutoAwesome,
+                                imageVector = Icons.Default.AutoAwesome,
                                 contentDescription = "تحديث التنبؤ"
                             )
                         }
                     }
                 )
 
-                when (uiState) {
+                when (state) {
                     is UiState.Loading -> {
                         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                             CircularProgressIndicator()
@@ -88,16 +100,16 @@ fun MatchDetailScreen(
                     }
                     is UiState.Error -> {
                         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                            Text(uiState.message, color = MaterialTheme.colorScheme.error, textAlign = TextAlign.Center)
+                            Text(state.message, color = MaterialTheme.colorScheme.error, textAlign = TextAlign.Center)
                         }
                     }
                     is UiState.Success -> {
-                        val data = uiState.data
+                        val data = state.data
                         MatchDetailContent(data = data)
                     }
                     is UiState.Empty -> {
                         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                            Text(uiState.message)
+                            Text(state.message)
                         }
                     }
                 }

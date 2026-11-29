@@ -49,7 +49,13 @@ import com.footballanalytics.presentation.ui.utils.formatDate
 import com.footballanalytics.presentation.ui.utils.formatFullDateTime
 import com.footballanalytics.presentation.viewmodel.TeamDetailViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.platform.LocalContext
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TeamDetailScreen(
     teamId: Int,
@@ -57,6 +63,7 @@ fun TeamDetailScreen(
 ) {
     val viewModel: TeamDetailViewModel = viewModel()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val state: UiState<TeamDetailViewModel.TeamDetailData> = uiState
 
     FootballAnalyticsTheme {
         Box(modifier = modifier.fillMaxSize()) {
@@ -64,7 +71,7 @@ fun TeamDetailScreen(
                 modifier = Modifier.fillMaxSize(),
                 verticalArrangement = Arrangement.Top
             ) {
-                when (uiState) {
+                when (state) {
                     is UiState.Loading -> {
                         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                             CircularProgressIndicator()
@@ -72,16 +79,16 @@ fun TeamDetailScreen(
                     }
                     is UiState.Error -> {
                         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                            Text(uiState.message, color = MaterialTheme.colorScheme.error, textAlign = TextAlign.Center)
+                            Text(state.message, color = MaterialTheme.colorScheme.error, textAlign = TextAlign.Center)
                         }
                     }
                     is UiState.Success -> {
-                        val data = uiState.data
+                        val data = state.data
                         TeamDetailContent(data = data)
                     }
                     is UiState.Empty -> {
                         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                            Text(uiState.message)
+                            Text(state.message)
                         }
                     }
                 }
