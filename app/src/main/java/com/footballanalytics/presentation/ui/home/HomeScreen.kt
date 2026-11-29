@@ -324,7 +324,7 @@ fun MatchCard(
                     color = FootballAnalyticsTheme.colorScheme.onSurfaceVariant
                 )
                 MatchStatusBadge(status = match.status, isLive = isLive)
-            )
+            }
 
             // Teams and score
             androidx.compose.foundation.layout.Row(
@@ -465,5 +465,4 @@ fun OddsView(label: String, value: Float?) {
             fontWeight = FontWeight.Medium
         )
     }
-}
 }
