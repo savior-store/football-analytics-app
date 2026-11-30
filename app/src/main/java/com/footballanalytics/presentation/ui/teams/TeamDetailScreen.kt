@@ -57,7 +57,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.ui.platform.LocalContext
@@ -298,7 +298,7 @@ fun RecentMatchesSection(matches: List<Match>) {
 }
 
 @Composable
-fun RowScope.TeamMatchRow(match: Match, teamName: String) {
+fun TeamMatchRow(match: Match, teamName: String) {
     val isHome = match.homeTeam.name == teamName
     val opponent = if (isHome) match.awayTeam else match.homeTeam
     val gf = if (isHome) match.score.fullTime.home ?: 0 else match.score.fullTime.away ?: 0
@@ -343,7 +343,7 @@ fun RowScope.TeamMatchRow(match: Match, teamName: String) {
         }
 
         // Venue
-        Text(text = match.competition.name, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f).wrapContentSize(Alignment.End))
+        Text(text = match.competition.name, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f).wrapContentWidth(Alignment.End))
     }
 }
 

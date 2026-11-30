@@ -47,7 +47,7 @@ class TeamDetailViewModel @Inject constructor(
             val teamResult = getTeamDetailsUseCase(teamId)
             if (teamResult.isFailure) {
                 _uiState.value = UiState.Error(teamResult.exceptionOrNull()?.message ?: "فشل تحميل الفريق")
-                return
+                return@launch
             }
 
             val team = teamResult.getOrNull()!!

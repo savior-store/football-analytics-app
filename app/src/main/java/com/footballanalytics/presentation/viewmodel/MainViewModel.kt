@@ -97,7 +97,8 @@ class MainViewModel @Inject constructor(
             val matchesResult = matchesDeferred.await()
             val standingsResult = standingsDeferred.await()
 
-            val updatedData = _uiState.value.getOrNull()?.data ?: MainScreenData()
+            val currentState = _uiState.value
+            val updatedData = if (currentState is UiState.Success) currentState.data else MainScreenData()
 
             if (matchesResult.isSuccess && standingsResult.isSuccess) {
                 val matches = matchesResult.getOrNull()!!
@@ -131,5 +132,4 @@ class MainViewModel @Inject constructor(
 
     // ==================== Helper ====================
 
-    private inline fun <T> kotlin.Result<T>.getOrNull(): T? = if (isSuccess) getOrThrow() else null
 }

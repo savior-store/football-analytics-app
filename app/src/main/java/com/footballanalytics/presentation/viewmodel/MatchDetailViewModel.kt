@@ -47,7 +47,7 @@ class MatchDetailViewModel @Inject constructor(
             val matchResult = getMatchByIdUseCase(matchId)
             if (matchResult.isFailure) {
                 _uiState.value = UiState.Error(matchResult.exceptionOrNull()?.message ?: "فشل تحميل المباراة")
-                return
+                return@launch
             }
 
             val match = matchResult.getOrNull()!!
