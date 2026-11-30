@@ -14,10 +14,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-import com.footballanalytics.domain.model.FilterOptions
-import com.footballanalytics.domain.model.Result
-import com.footballanalytics.domain.model.Standing
-import kotlinx.coroutines.async
 
 @HiltViewModel
 class MainViewModel @Inject constructor(

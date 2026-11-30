@@ -3,7 +3,6 @@ package com.footballanalytics.domain.usecase
 import com.footballanalytics.domain.model.MatchPrediction
 import com.footballanalytics.domain.repository.PredictionRepository
 import javax.inject.Inject
-import com.footballanalytics.domain.model.Result
 
 class PredictMatchUseCase @Inject constructor(
     private val repository: PredictionRepository

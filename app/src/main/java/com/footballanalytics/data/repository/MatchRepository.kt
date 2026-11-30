@@ -14,7 +14,6 @@ import com.footballanalytics.domain.repository.MatchRepository as DomainMatchRep
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import javax.inject.Inject
-import com.footballanalytics.domain.model.Result
 
 class MatchRepository @Inject constructor(
     private val footballDataApi: FootballDataApiService,

@@ -1,18 +1,4 @@
 package com.footballanalytics.domain.model
-import com.footballanalytics.data.model.footballdata.Area
-import com.footballanalytics.data.model.footballdata.Competition
-import com.footballanalytics.data.model.footballdata.CompetitionRef
-import com.footballanalytics.data.model.footballdata.Head2HeadTeam
-import com.footballanalytics.data.model.footballdata.Match
-import com.footballanalytics.data.model.footballdata.MatchStatus
-import com.footballanalytics.data.model.footballdata.Odds
-import com.footballanalytics.data.model.footballdata.Player
-import com.footballanalytics.data.model.footballdata.Score
-import com.footballanalytics.data.model.footballdata.ScoreDetail
-import com.footballanalytics.data.model.footballdata.Season
-import com.footballanalytics.data.model.footballdata.Team
-import com.footballanalytics.data.model.footballdata.TeamRef
-import com.footballanalytics.data.model.footballdata.TeamScore
 
 
 // ==================== Core Domain Models ====================

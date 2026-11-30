@@ -7,8 +7,6 @@ import com.footballanalytics.domain.model.Player
 import com.footballanalytics.domain.model.Standing
 import com.footballanalytics.domain.model.Team
 import kotlinx.coroutines.flow.Flow
-import com.footballanalytics.data.repository.MatchRepository
-import com.footballanalytics.domain.model.Result
 
 interface MatchRepository {
 

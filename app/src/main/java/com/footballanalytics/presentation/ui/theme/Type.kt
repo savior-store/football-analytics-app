@@ -2,7 +2,6 @@ package com.footballanalytics.presentation.ui.theme
 
 // Type-safe color access
 import androidx.compose.ui.graphics.Color
-import com.footballanalytics.domain.model.Result
 
 // Dark Green palette
 val Green50 = Color(0xFFE8F5E9)

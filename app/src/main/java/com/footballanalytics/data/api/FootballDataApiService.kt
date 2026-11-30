@@ -6,13 +6,6 @@ import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.Path
 import retrofit2.http.Query
-import com.footballanalytics.data.model.footballdata.AreasResponse
-import com.footballanalytics.data.model.footballdata.CompetitionsResponse
-import com.footballanalytics.data.model.footballdata.MatchDetailsResponse
-import com.footballanalytics.data.model.footballdata.MatchesResponse
-import com.footballanalytics.data.model.footballdata.StandingsResponse
-import com.footballanalytics.data.model.footballdata.TeamDetailsResponse
-import com.footballanalytics.data.model.footballdata.TeamsResponse
 
 interface FootballDataApiService {
 

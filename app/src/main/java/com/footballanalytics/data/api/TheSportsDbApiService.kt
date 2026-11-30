@@ -4,14 +4,6 @@ import com.footballanalytics.data.model.thesportsdb.*
 import retrofit2.Response
 import retrofit2.http.GET
 import retrofit2.http.Query
-import com.footballanalytics.data.model.footballdata.TeamDetailsResponse
-import com.footballanalytics.data.model.footballdata.TeamsResponse
-import com.footballanalytics.data.model.thesportsdb.EventsResponse
-import com.footballanalytics.data.model.thesportsdb.LeagueDetailsResponse
-import com.footballanalytics.data.model.thesportsdb.LeaguesResponse
-import com.footballanalytics.data.model.thesportsdb.PlayerDetailsResponse
-import com.footballanalytics.data.model.thesportsdb.PlayersResponse
-import com.footballanalytics.data.model.thesportsdb.TableResponse
 
 interface TheSportsDbApiService {
 

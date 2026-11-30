@@ -15,7 +15,6 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.math.exp
 import kotlin.random.Random
-import com.footballanalytics.domain.model.Result
 
 @Singleton
 class PredictionRepositoryImpl @Inject constructor(

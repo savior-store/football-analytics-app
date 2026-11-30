@@ -4,7 +4,6 @@ import com.footballanalytics.domain.model.Player
 import com.footballanalytics.domain.model.Team
 import com.footballanalytics.domain.repository.MatchRepository
 import javax.inject.Inject
-import com.footballanalytics.domain.model.Result
 
 class GetTeamDetailsUseCase @Inject constructor(
     private val repository: MatchRepository
