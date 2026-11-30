@@ -13,6 +13,8 @@ import com.footballanalytics.data.api.FootballDataApiService
 import com.footballanalytics.data.model.footballdata.Match
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
+import com.squareup.moshi.Moshi
+import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import retrofit2.converter.moshi.MoshiConverterFactory
 
 class MatchNotificationWorker(
@@ -33,7 +35,11 @@ class MatchNotificationWorker(
             val api = Retrofit.Builder()
                 .baseUrl(FootballDataApiService.BASE_URL)
                 .client(OkHttpClient.Builder().build())
-                .addConverterFactory(MoshiConverterFactory.create())
+                .addConverterFactory(
+                    MoshiConverterFactory.create(
+                        Moshi.Builder().add(KotlinJsonAdapterFactory()).build()
+                    )
+                )
                 .build()
                 .create(FootballDataApiService::class.java)
 

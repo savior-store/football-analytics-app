@@ -11,6 +11,8 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
+import com.squareup.moshi.Moshi
+import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import retrofit2.converter.moshi.MoshiConverterFactory
 import javax.inject.Singleton
 
@@ -39,22 +41,28 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideFootballDataApi(okHttpClient: OkHttpClient): FootballDataApiService {
+    fun provideMoshi(): Moshi = Moshi.Builder()
+        .add(KotlinJsonAdapterFactory())
+        .build()
+
+    @Provides
+    @Singleton
+    fun provideFootballDataApi(okHttpClient: OkHttpClient, moshi: Moshi): FootballDataApiService {
         return Retrofit.Builder()
             .baseUrl(FootballDataApiService.BASE_URL)
             .client(okHttpClient)
-            .addConverterFactory(MoshiConverterFactory.create())
+            .addConverterFactory(MoshiConverterFactory.create(moshi))
             .build()
             .create(FootballDataApiService::class.java)
     }
 
     @Provides
     @Singleton
-    fun provideTheSportsDbApi(okHttpClient: OkHttpClient): TheSportsDbApiService {
+    fun provideTheSportsDbApi(okHttpClient: OkHttpClient, moshi: Moshi): TheSportsDbApiService {
         return Retrofit.Builder()
             .baseUrl(TheSportsDbApiService.BASE_URL)
             .client(okHttpClient)
-            .addConverterFactory(MoshiConverterFactory.create())
+            .addConverterFactory(MoshiConverterFactory.create(moshi))
             .build()
             .create(TheSportsDbApiService::class.java)
     }
