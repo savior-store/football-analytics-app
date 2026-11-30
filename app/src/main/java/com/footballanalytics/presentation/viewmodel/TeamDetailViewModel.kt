@@ -6,12 +6,16 @@ import com.footballanalytics.domain.model.Player
 import com.footballanalytics.domain.model.Team
 import com.footballanalytics.domain.model.TeamForm
 import com.footballanalytics.domain.model.UiState
+import com.footballanalytics.domain.model.Match
 import com.footballanalytics.domain.usecase.GetTeamDetailsUseCase
 import com.footballanalytics.domain.usecase.GetTeamMatchesUseCase
+import com.footballanalytics.domain.usecase.GetTeamFormUseCase
 import com.footballanalytics.domain.usecase.PredictMatchUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -19,7 +23,8 @@ import javax.inject.Inject
 class TeamDetailViewModel @Inject constructor(
     private val getTeamDetailsUseCase: GetTeamDetailsUseCase,
     private val getTeamMatchesUseCase: GetTeamMatchesUseCase,
-    private val predictMatchUseCase: PredictMatchUseCase
+    private val predictMatchUseCase: PredictMatchUseCase,
+    private val getTeamFormUseCase: GetTeamFormUseCase
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<UiState<TeamDetailData>>(
@@ -50,12 +55,12 @@ class TeamDetailViewModel @Inject constructor(
         }
     }
 
-    private fun loadAdditionalData(team: Team) {
-        viewModelScope.launch {
-            val squadDeferred = viewModelScope.async { getTeamDetailsUseCase.getSquad(team.id) }
-            val recentDeferred = viewModelScope.async { getTeamMatchesUseCase(team.id, status = "FINISHED", limit = 10) }
-            val upcomingDeferred = viewModelScope.async { getTeamMatchesUseCase(team.id, status = "SCHEDULED", limit = 5) }
-            val formDeferred = viewModelScope.async { predictMatchUseCase.getTeamForm(team.id, 10) }
+    private suspend fun loadAdditionalData(team: Team) {
+        coroutineScope {
+            val squadDeferred = async { getTeamDetailsUseCase.getSquad(team.id) }
+            val recentDeferred = async { getTeamMatchesUseCase(team.id, status = "FINISHED", limit = 10) }
+            val upcomingDeferred = async { getTeamMatchesUseCase(team.id, status = "SCHEDULED", limit = 5) }
+            val formDeferred = async { getTeamFormUseCase(team.id, 10) }
 
             val squadResult = squadDeferred.await()
             val recentResult = recentDeferred.await()
@@ -74,5 +79,5 @@ class TeamDetailViewModel @Inject constructor(
         }
     }
 
-    private inline fun <T> Result<T>.getOrNull(): T? = if (isSuccess) getOrThrow() else null
+    private inline fun <T> kotlin.Result<T>.getOrNull(): T? = if (isSuccess) getOrThrow() else null
 }

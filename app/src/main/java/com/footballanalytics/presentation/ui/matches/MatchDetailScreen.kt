@@ -515,7 +515,7 @@ fun RowScope.H2HStat(teamName: String, wins: Int, draws: Int, losses: Int) {
         modifier = Modifier.weight(1f),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(text = teamName, fontSize = 12.sp, maxLines = 1, overflow = androidx.compose.ui.text.TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+        Text(text = teamName, fontSize = 12.sp, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, textAlign = TextAlign.Center)
         androidx.compose.foundation.layout.Row(horizontalArrangement = Arrangement.Center, modifier = Modifier.padding(top = 4.dp)) {
             StatBox(label = "ف", value = wins, color = Color.Green)
             StatBox(label = "ت", value = draws, color = Color(0xFFFF9800))
@@ -631,9 +631,13 @@ fun MatchStatusBadge(status: MatchStatus, isLive: Boolean) {
         else -> status.displayName to MaterialTheme.colorScheme.onSurfaceVariant
     }
 
-    androidx.compose.material3.Badge(
-        badgeContent = { Text(text = text, fontSize = 10.sp, color = Color.White) },
-        modifier = Modifier.padding(4.dp),
-        colors = androidx.compose.material3.BadgeDefaults.badgeColors(containerColor = color)
-    ) { Box() }
+    Box(
+        modifier = Modifier
+            .padding(4.dp)
+            .clip(RoundedCornerShape(4.dp))
+            .background(color)
+            .padding(horizontal = 6.dp, vertical = 2.dp)
+    ) {
+        Text(text = text, fontSize = 10.sp, color = Color.White)
+    }
 }

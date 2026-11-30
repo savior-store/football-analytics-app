@@ -53,7 +53,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.ui.platform.LocalContext
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -259,7 +265,7 @@ fun UpcomingMatchesSection(matches: List<Match>) {
             modifier = Modifier.padding(16.dp)
         ) {
             Text(text = "المباريات القادمة", fontSize = 18.sp, fontWeight = FontWeight.Bold)
-            androidx.compose.foundation.layout.LazyColumn(
+            LazyColumn(
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
             ) {
                 items(matches) { match ->
@@ -280,7 +286,7 @@ fun RecentMatchesSection(matches: List<Match>) {
             modifier = Modifier.padding(16.dp)
         ) {
             Text(text = "آخر المباريات", fontSize = 18.sp, fontWeight = FontWeight.Bold)
-            androidx.compose.foundation.layout.LazyColumn(
+            LazyColumn(
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
             ) {
                 items(matches) { match ->
@@ -411,7 +417,7 @@ fun SquadSection(squad: List<Player>) {
                         modifier = Modifier.fillMaxWidth().padding(top = 12.dp)
                     ) {
                         Text(text = position, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.primary)
-                        androidx.compose.foundation.layout.LazyColumn(
+                        LazyColumn(
                             modifier = Modifier.fillMaxWidth().padding(top = 4.dp)
                         ) {
                             items(players.sortedBy { it.shirtNumber ?: 99 }) { player ->

@@ -9,11 +9,13 @@ import com.footballanalytics.domain.model.UiState
 import com.footballanalytics.domain.usecase.GetHeadToHeadUseCase
 import com.footballanalytics.domain.usecase.GetTeamMatchesUseCase
 import com.footballanalytics.domain.usecase.GetMatchByIdUseCase
-import com.footballanalytics.domain.usecase.GetMatchesUseCase
 import com.footballanalytics.domain.usecase.PredictMatchUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -53,13 +55,13 @@ class MatchDetailViewModel @Inject constructor(
         }
     }
 
-    private fun loadAdditionalData(match: Match) {
-        viewModelScope.launch {
+    private suspend fun loadAdditionalData(match: Match) {
+        coroutineScope {
             // Load head-to-head, prediction, and recent form in parallel
-            val h2hDeferred = viewModelScope.async { getHeadToHeadUseCase(match.id) }
-            val predictionDeferred = viewModelScope.async { predictMatchUseCase(match.id) }
-            val homeFormDeferred = viewModelScope.async { getTeamMatchesUseCase(match.homeTeam.id, null, 5, null, null) }
-            val awayFormDeferred = viewModelScope.async { getTeamMatchesUseCase(match.awayTeam.id, null, 5, null, null) }
+            val h2hDeferred = async { getHeadToHeadUseCase(match.id) }
+            val predictionDeferred = async { predictMatchUseCase(match.id) }
+            val homeFormDeferred = async { getTeamMatchesUseCase(match.homeTeam.id, null, 5, null, null) }
+            val awayFormDeferred = async { getTeamMatchesUseCase(match.awayTeam.id, null, 5, null, null) }
 
             val h2hResult = h2hDeferred.await()
             val predictionResult = predictionDeferred.await()
@@ -91,5 +93,5 @@ class MatchDetailViewModel @Inject constructor(
         }
     }
 
-    private inline fun <T> Result<T>.getOrNull(): T? = if (isSuccess) getOrThrow() else null
+    private inline fun <T> kotlin.Result<T>.getOrNull(): T? = if (isSuccess) getOrThrow() else null
 }

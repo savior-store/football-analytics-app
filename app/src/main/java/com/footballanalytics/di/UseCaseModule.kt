@@ -5,6 +5,7 @@ import com.footballanalytics.domain.usecase.GetHeadToHeadUseCase
 import com.footballanalytics.domain.usecase.GetMatchesUseCase
 import com.footballanalytics.domain.usecase.GetStandingsUseCase
 import com.footballanalytics.domain.usecase.GetTeamDetailsUseCase
+import com.footballanalytics.domain.usecase.GetTeamFormUseCase
 import com.footballanalytics.domain.usecase.GetTeamMatchesUseCase
 import com.footballanalytics.domain.usecase.PredictMatchUseCase
 import dagger.hilt.InstallIn
@@ -40,6 +41,10 @@ object UseCaseModule {
     @Provides
     @Singleton
     fun provideGetHeadToHeadUseCase(useCase: GetHeadToHeadUseCase) = useCase
+
+    @Provides
+    @Singleton
+    fun provideGetTeamFormUseCase(useCase: GetTeamFormUseCase) = useCase
 
     @Provides
     @Singleton

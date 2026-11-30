@@ -5,6 +5,8 @@ import androidx.lifecycle.viewModelScope
 import com.footballanalytics.domain.model.Competition
 import com.footballanalytics.domain.model.Match
 import com.footballanalytics.domain.model.MatchStatus
+import com.footballanalytics.domain.model.FilterOptions
+import com.footballanalytics.domain.model.Standing
 import com.footballanalytics.domain.model.UiState
 import com.footballanalytics.domain.usecase.GetCompetitionsUseCase
 import com.footballanalytics.domain.usecase.GetMatchesUseCase
@@ -12,6 +14,8 @@ import com.footballanalytics.domain.usecase.GetStandingsUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.async
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -127,5 +131,5 @@ class MainViewModel @Inject constructor(
 
     // ==================== Helper ====================
 
-    private inline fun <T> Result<T>.getOrNull(): T? = if (isSuccess) getOrThrow() else null
+    private inline fun <T> kotlin.Result<T>.getOrNull(): T? = if (isSuccess) getOrThrow() else null
 }

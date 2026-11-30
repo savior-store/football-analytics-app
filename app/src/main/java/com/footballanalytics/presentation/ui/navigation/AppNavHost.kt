@@ -31,7 +31,7 @@ fun AppNavHost() {
             route = "match/{matchId}",
             arguments = listOf(androidx.navigation.navArgument("matchId") { type = androidx.navigation.NavType.IntType })
         ) { backStackEntry ->
-            val matchId = backStackEntry.getInt("matchId")
+            val matchId = backStackEntry.arguments?.getInt("matchId") ?: 0
             MatchDetailScreen(matchId = matchId)
         }
 
@@ -39,7 +39,7 @@ fun AppNavHost() {
             route = "team/{teamId}",
             arguments = listOf(androidx.navigation.navArgument("teamId") { type = androidx.navigation.NavType.IntType })
         ) { backStackEntry ->
-            val teamId = backStackEntry.getInt("teamId")
+            val teamId = backStackEntry.arguments?.getInt("teamId") ?: 0
             TeamDetailScreen(teamId = teamId)
         }
     }
