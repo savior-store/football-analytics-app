@@ -72,7 +72,8 @@ fun FootballAnalyticsTheme(
 
     // Set status bar color
     SideEffect {
-        val window = (context as android.app.Activity).window
+        val activity = context as? android.app.Activity ?: return@SideEffect
+        val window = activity.window
         WindowCompat.setDecorFitsSystemWindows(window, false)
         val controller = WindowInsetsControllerCompat(window, window.decorView)
         controller.isAppearanceLightStatusBars = !darkTheme

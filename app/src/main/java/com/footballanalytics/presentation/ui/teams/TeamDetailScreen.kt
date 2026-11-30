@@ -22,7 +22,9 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.setValue
@@ -36,7 +38,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.footballanalytics.R
@@ -68,9 +69,13 @@ fun TeamDetailScreen(
     teamId: Int,
     modifier: Modifier = Modifier
 ) {
-    val viewModel: TeamDetailViewModel = viewModel()
+    val viewModel: TeamDetailViewModel = hiltViewModel()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val state: UiState<TeamDetailViewModel.TeamDetailData> = uiState
+
+    LaunchedEffect(teamId) {
+        if (state is UiState.Loading) viewModel.loadTeamDetails(teamId)
+    }
 
     FootballAnalyticsTheme {
         Box(modifier = modifier.fillMaxSize()) {
